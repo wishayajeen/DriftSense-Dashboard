@@ -1,0 +1,81 @@
+Here is the exact, comprehensive prompt you can copy and paste directly into the Replit Agent. It explicitly builds the two-tab sidebar application, forces the exact Thoughtworks color scheme, configures the specific fonts and Remix icon libraries, and sets up all the interactive elements needed for a flawless sales-pitch demo.
+Copy & Paste the following into Replit Agent:
+Create a React web application with Tailwind CSS for a platform called "DriftSense", which is an AI-powered design system observability capability integrated natively inside the AI/works Developer Portal. 
+
+The application must strictly follow the Thoughtworks Brand Color Palette, Typography, and Icon rules defined below:
+
+### DESIGN & BRAND CONVENTIONS (CRITICAL)
+1. COLOR PALETTE:
+   - Wave Blue: #003D4F (Use as primary background for headers/sidebars, dark text/elements)
+   - Mist Gray: #EDF1F3 (Use for main background panels, canvas, subtle borders)
+   - Talc White: #FFFFFF (Use for content cards, active tab backgrounds)
+   - Onyx Black: #000000 (Use for deep typography contrast)
+   - Flamingo Pink: #F2617A (Use for alerts, high-severity drift violations, badges)
+   - Jade Green: #6B9E78 (Use for positive metrics, fully compliant code badges, resolutions)
+   - Sapphire Blue: #47A1AD (Use for interactive highlights, buttons, links)
+   - Amethyst Purple: #634F7D (Use for Multi-Agent status processing logs/themes)
+   - Turmeric Yellow: #CC850A (Use for medium-severity warnings)
+
+2. TYPOGRAPHY:
+   - Please inject Google Fonts link for "Bitter" and "Inter" in the HTML head.
+   - Use font-serif with font-bold (Bitter Bold) for all major section headlines.
+   - Use font-sans with font-semibold (Inter Semi Bold) for subtitles and cards.
+   - Use font-sans with font-normal (Inter Normal) for general body copy.
+   - Use font-sans with font-bold (Inter Bold) for emphasized text.
+   - Use monospace for code blocks.
+
+3. ICONS & EMOJIS:
+   - DO NOT USE EMOJIS anywhere in the application.
+   - Please include the Remix Icon CDN link in the index.html head: <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+   - Use standard Remix Icon HTML classes (e.g., <i class="ri-dashboard-line"></i>) for all navigation and interface elements.
+
+---
+
+### APPLICATION STRUCTURE & LAYOUT
+Build a layout featuring a clean Left Sidebar and a Main Content Window. 
+
+SIDEBAR ARCHITECTURE:
+- Top Header: A sleek logo reading "AI/works™" with a sub-logo underneath reading "DriftSense" (using Wave Blue branding style).
+- Sidebar Navigation (Two Interactive Tabs):
+  1. Tab 1: "System Observability (Global Health)" -> Uses a Remix dashboard icon.
+  2. Tab 2: "Path-to-Production Gate (PR #402)" -> Uses a Remix git-pull-request-line icon.
+- Clicking these tabs dynamically switches the main content window.
+
+---
+
+### VIEW 1: SYSTEM OBSERVABILITY (GLOBAL HEALTH) DASHBOARD
+This view tracks the enterprise-wide deprecation of the old design system (V1) and migration progress.
+1. Top Section: Clean metric cards with clear counts/percentages showing:
+   - "Global Design Compliance Rate" (e.g., 68% - styled with Turmeric Yellow)
+   - "Active Repositories Scanned" (e.g., 15 Repositories)
+   - "Deprecated V1 Tokens Remaining" (e.g., 342 Instances - styled with Flamingo Pink)
+   - "Automated Remediations Applied This Month" (e.g., 1,120 Fixes - styled with Jade Green)
+2. Middle Section: A visual visual container representing a "Migration Tracker Chart". Show a clean progress bar layout or mock visual data charts visualizing the step-by-step deprecation of "Design System V1" vs the adoption of "Design System V2" across the enterprise. 
+3. Bottom Section: A table listing 3-4 repositories (e.g., "customer-onboarding-ui", "payment-gateway-frontend", "admin-dashboard"). Show columns for: Repo Name, Active Branch, Drift Status (badges matching severity colors), and Last Periodic Scan Timestamp.
+
+---
+
+### VIEW 2: PATH-TO-PRODUCTION GATE (PR #402)
+This view simulates the real-time GitHub PR integration check.
+1. PR Context Header: Displays "Pull Request #402: Feature / Checkout Page Enhancements" opened by an engineering agent.
+2. Code Diff View Panel: Create a mock code diff interface (simulating a code file change). Use a dark or split light panel layout. 
+   - Show a block of frontend component code. 
+   - Explicitly highlight a line of "vibe-coded" drift in red background text, showing a hardcoded primitive hex value (e.g., `color: '#3b82f6';` or `margin: '23px';`) and a broken component structure instead of an approved design token.
+3. Interactive CTA: Add a prominent, beautiful action button at the top right of the diff panel labeled: "Trigger AI Drift Analysis Gate" using the Sapphire Blue style.
+4. Interactive Processing State (Crucial for Demo):
+   - When the user clicks "Trigger AI Drift Analysis Gate", hide the button and display a slick, technical loading window for 4 seconds.
+   - Show processing status text styled with Amethyst Purple logs that dynamically reveal step-by-step:
+     * "[INFO] Ingesting UX Design Choices from AI/works Super Spec..."
+     * "[SCANNING] Multi-Agent Engine analyzing Token Drift..."
+     * "[SCANNING] Multi-Agent Engine analyzing Component Drift..."
+     * "[SCANNING] Multi-Agent Engine analyzing Documentation Drift..."
+     * "[SUCCESS] Analysis completed in 0.84 seconds with 94.2% confidence."
+5. The Remediation Report:
+   - After the 4-second loading state completes, display an elegant review report designed to look exactly like an automated GitHub code comment block natively mirrored inside the portal.
+   - The report must clearly separate the findings into three clean, beautifully formatted sections using Remix icons:
+     * **Token Drift:** Flags the hardcoded primitive color. Explains why it violates the design language token specifications. Shows a code block recommending the immediate replacement to `var(--tw-brand-sapphire)`.
+     * **Component Drift:** Flags that an unapproved custom padding structural wrapper was built instead of utilizing the standard `Card` layout design block.
+     * **Documentation Drift:** Notes that this component variations are completely missing from the centralized Storybook/design references file.
+   - Provide a green "Accept & Remediate Fix" button inside the card that immediately updates the code diff view to replace the red drifted line with the clean, green highlighted compliant token line.
+
+Ensure the entire application transitions completely seamlessly, feels exceptionally premium, high-contrast, robust, and performs exactly as expected for a high-end enterprise platform pitch.
