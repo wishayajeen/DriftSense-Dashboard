@@ -5,6 +5,8 @@ export function PathToProduction() {
   const [analysisState, setAnalysisState] = useState<"idle" | "processing" | "complete">("idle");
   const [logs, setLogs] = useState<string[]>([]);
   const [remediated, setRemediated] = useState(false);
+  const [remediatedComponent, setRemediatedComponent] = useState(false);
+  const [remediatedDocs, setRemediatedDocs] = useState(false);
 
   const processingLogs = [
     "[INFO] Ingesting UX Design Choices from AI/works Super Spec...",
@@ -109,7 +111,12 @@ export function PathToProduction() {
                   highlight: remediated ? "success" : "danger" 
                 },
                 { no: "10", code: "        {items.map(item => (" },
-                { no: "11", code: "          <div key={item.id} className=\"custom-wrapper\">", highlight: "warning" },
+                { no: "11", 
+                  code: remediatedComponent
+                    ? "          <Card key={item.id}>"
+                    : "          <div key={item.id} className=\"custom-wrapper\">",
+                  highlight: remediatedComponent ? "success" : "warning"
+                },
                 { no: "12", code: "            <span>{item.name}</span>" },
                 { no: "13", code: "            <span>{item.price}</span>" },
                 { no: "14", code: "          </div>" },
@@ -141,7 +148,8 @@ export function PathToProduction() {
                     }>{line.code}</span>
                     {line.highlight === 'danger' && !remediated && <span className="text-tw-flamingo-pink/60 ml-8 text-xs italic">← unapproved raw hex primitive</span>}
                     {line.highlight === 'warning' && line.no === "6" && <span className="text-tw-turmeric-yellow/60 ml-8 text-xs italic">← non-standard scale value</span>}
-                    {line.highlight === 'warning' && line.no === "11" && <span className="text-tw-turmeric-yellow/60 ml-8 text-xs italic">← unapproved layout wrapper</span>}
+                    {line.highlight === 'warning' && line.no === "11" && !remediatedComponent && <span className="text-tw-turmeric-yellow/60 ml-8 text-xs italic">← unapproved layout wrapper</span>}
+                    {line.highlight === 'success' && line.no === "11" && remediatedComponent && <span className="text-tw-jade-green/60 ml-8 text-xs italic">← replaced with approved Card component</span>}
                   </div>
                 </div>
               ))}
@@ -244,12 +252,33 @@ export function PathToProduction() {
                     </div>
                     <span className="bg-tw-turmeric-yellow text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide">WARNING</span>
                   </div>
-                  <p className="font-sans text-sm text-tw-onyx-black/70 mb-3 leading-relaxed">
-                    A custom 'custom-wrapper' div was created on line 11 instead of using the standard &lt;Card&gt; layout block from the AI/works Design System Component Library. Custom structural wrappers break layout consistency across the enterprise.
+                  <p className="font-sans text-sm text-tw-onyx-black/70 mb-4 leading-relaxed">
+                    A custom 'custom-wrapper' div was created on line 11 instead of using the standard &lt;Card&gt; layout block from the AI/works Design System Component Library. Custom structural wrappers break layout consistency and prevent automated style propagation across the enterprise.
                   </p>
-                  <p className="font-sans text-sm font-medium text-tw-onyx-black">
-                    Recommended Fix: <span className="font-normal text-tw-onyx-black/70">Replace custom-wrapper with the approved &lt;Card&gt; component from @aiworks/design-system</span>
-                  </p>
+                  <div className="bg-[#1e1e2e] rounded-md p-3 font-mono text-sm text-[#cdd6f4] mb-4">
+                    <div className="text-tw-turmeric-yellow/80">- <span className="text-[#cdd6f4]">{'<div key={item.id} className="custom-wrapper">'}</span></div>
+                    <div className="text-tw-jade-green/80 mt-1">+ <span className="text-[#cdd6f4]">{'<Card key={item.id}>'}</span></div>
+                    <div className="text-tw-jade-green/50 mt-1 text-xs pl-2">{'// from @aiworks/design-system'}</div>
+                  </div>
+                  <button
+                    onClick={() => setRemediatedComponent(true)}
+                    disabled={remediatedComponent}
+                    data-testid="btn-remediate-component"
+                    className={`font-sans font-bold py-2 px-4 rounded-md transition-all flex items-center gap-2 text-sm
+                      ${remediatedComponent
+                        ? "bg-tw-mist-gray text-tw-onyx-black/40 cursor-not-allowed"
+                        : "bg-tw-jade-green hover:bg-[#52825e] text-white shadow-sm"
+                      }
+                    `}
+                  >
+                    <i className={remediatedComponent ? "ri-check-double-line" : "ri-check-line"} />
+                    {remediatedComponent ? "Remediated" : "Accept & Remediate Fix"}
+                  </button>
+                  {remediatedComponent && (
+                    <span className="ml-3 text-tw-jade-green text-sm font-sans font-medium">
+                      Component drift remediated. custom-wrapper replaced with Card.
+                    </span>
+                  )}
                 </div>
 
                 {/* FINDING 3 */}
@@ -261,12 +290,34 @@ export function PathToProduction() {
                     </div>
                     <span className="bg-tw-sapphire-blue text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide">INFO</span>
                   </div>
-                  <p className="font-sans text-sm text-tw-onyx-black/70 mb-3 leading-relaxed">
+                  <p className="font-sans text-sm text-tw-onyx-black/70 mb-4 leading-relaxed">
                     The CheckoutSummary component variations are not documented in the centralized Storybook design reference file. All new components must be registered in the AI/works Component Registry before merging to production.
                   </p>
-                  <p className="font-sans text-sm font-medium text-tw-onyx-black">
-                    Recommended Fix: <span className="font-normal text-tw-onyx-black/70">Add component story to packages/storybook/src/CheckoutSummary.stories.tsx</span>
-                  </p>
+                  <div className="bg-[#1e1e2e] rounded-md p-3 font-mono text-sm text-[#cdd6f4] mb-4">
+                    <div className="text-tw-jade-green/80">+ <span className="text-[#cdd6f4]">{'// packages/storybook/src/CheckoutSummary.stories.tsx'}</span></div>
+                    <div className="text-tw-jade-green/80 mt-1">+ <span className="text-[#cdd6f4]">{"import { CheckoutSummary } from '../components/CheckoutSummary';"}</span></div>
+                    <div className="text-tw-jade-green/80 mt-1">+ <span className="text-[#cdd6f4]">{"export default { title: 'Commerce/CheckoutSummary', component: CheckoutSummary };"}</span></div>
+                    <div className="text-tw-jade-green/80 mt-1">+ <span className="text-[#cdd6f4]">{"export const Default = () => <CheckoutSummary items={[]} total={0} />;"}</span></div>
+                  </div>
+                  <button
+                    onClick={() => setRemediatedDocs(true)}
+                    disabled={remediatedDocs}
+                    data-testid="btn-remediate-docs"
+                    className={`font-sans font-bold py-2 px-4 rounded-md transition-all flex items-center gap-2 text-sm
+                      ${remediatedDocs
+                        ? "bg-tw-mist-gray text-tw-onyx-black/40 cursor-not-allowed"
+                        : "bg-tw-jade-green hover:bg-[#52825e] text-white shadow-sm"
+                      }
+                    `}
+                  >
+                    <i className={remediatedDocs ? "ri-check-double-line" : "ri-check-line"} />
+                    {remediatedDocs ? "Remediated" : "Accept & Remediate Fix"}
+                  </button>
+                  {remediatedDocs && (
+                    <span className="ml-3 text-tw-jade-green text-sm font-sans font-medium">
+                      Documentation drift remediated. Story file registered in Component Registry.
+                    </span>
+                  )}
                 </div>
               </div>
             </motion.div>
