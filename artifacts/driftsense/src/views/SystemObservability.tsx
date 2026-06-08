@@ -8,151 +8,241 @@ export function SystemObservability() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="max-w-6xl mx-auto space-y-8 pb-12"
+      className="max-w-6xl mx-auto space-y-6 pb-12"
     >
       <header>
-        <h2 className="font-serif font-bold text-3xl text-tw-onyx-black mb-2">
-          Global Design Health
+        <h2 className="font-serif font-bold text-3xl text-tw-onyx-black mb-1">
+          Ecosystem Observability Dashboard
         </h2>
-        <p className="font-sans font-normal text-tw-onyx-black/60">
-          Enterprise-wide component and token observability across all connected repositories.
+        <p className="font-sans font-normal text-tw-onyx-black/55 text-sm">
+          Aggregated nightly batch scan telemetry across all enterprise repositories and design sources.
         </p>
       </header>
 
-      {/* METRIC CARDS */}
+      {/* ROW 1: EXECUTIVE HEALTH SUMMARY CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          {
-            title: "Global Design Compliance Rate",
-            value: "68%",
-            icon: "ri-pie-chart-line",
-            color: "text-tw-turmeric-yellow",
-            bg: "bg-tw-turmeric-yellow/10"
-          },
-          {
-            title: "Active Repositories Scanned",
-            value: "15 Repositories",
-            icon: "ri-git-repository-line",
-            color: "text-tw-sapphire-blue",
-            bg: "bg-tw-sapphire-blue/10"
-          },
-          {
-            title: "Deprecated V1 Tokens Remaining",
-            value: "342 Instances",
-            icon: "ri-alert-line",
-            color: "text-tw-flamingo-pink",
-            bg: "bg-tw-flamingo-pink/10"
-          },
-          {
-            title: "Automated Remediations Applied",
-            value: "1,120 Fixes",
-            icon: "ri-robot-line",
-            color: "text-tw-jade-green",
-            bg: "bg-tw-jade-green/10"
-          }
-        ].map((metric, i) => (
-          <div key={i} className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 hover:shadow-md transition-shadow">
-            <div className="flex items-start justify-between mb-4">
-              <h3 className="font-sans font-semibold text-sm text-tw-onyx-black/70 leading-snug pr-4">
-                {metric.title}
-              </h3>
-              <div className={`p-2 rounded-lg ${metric.bg}`}>
-                <i className={`${metric.icon} ${metric.color} text-lg`} />
-              </div>
-            </div>
-            <div className={`font-sans font-bold text-2xl ${metric.color}`}>
-              {metric.value}
+        {/* Card 1 */}
+        <div className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 hover:shadow-md transition-shadow">
+          <div className="flex items-start justify-between mb-3">
+            <h3 className="font-sans font-semibold text-xs text-tw-onyx-black/60 leading-snug pr-2 uppercase tracking-wide">Design System Health Score</h3>
+            <div className="p-2 rounded-lg bg-tw-jade-green/10 shrink-0">
+              <i className="ri-heart-pulse-line text-tw-jade-green text-lg" />
             </div>
           </div>
-        ))}
+          <div className="font-sans font-bold text-3xl text-tw-onyx-black">82 <span className="text-lg text-tw-onyx-black/40">/ 100</span></div>
+          <div className="mt-2 inline-flex items-center gap-1 bg-tw-jade-green/10 px-2 py-0.5 rounded-full">
+            <i className="ri-arrow-up-line text-tw-jade-green text-xs" />
+            <span className="text-tw-jade-green text-xs font-sans font-semibold">Healthy +6 this month</span>
+          </div>
+        </div>
+
+        {/* Card 2 */}
+        <div className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 hover:shadow-md transition-shadow">
+          <div className="flex items-start justify-between mb-3">
+            <h3 className="font-sans font-semibold text-xs text-tw-onyx-black/60 leading-snug pr-2 uppercase tracking-wide">Active Drift Backlog</h3>
+            <div className="p-2 rounded-lg bg-tw-flamingo-pink/10 shrink-0">
+              <i className="ri-error-warning-line text-tw-flamingo-pink text-lg" />
+            </div>
+          </div>
+          <div className="font-sans font-bold text-3xl text-tw-onyx-black">127 <span className="text-base font-normal text-tw-onyx-black/40">Active Drifts</span></div>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            <span className="inline-flex items-center gap-1 bg-tw-flamingo-pink text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide">Critical: 3</span>
+            <span className="inline-flex items-center gap-1 bg-tw-turmeric-yellow text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide">High: 14</span>
+            <span className="inline-flex items-center gap-1 bg-tw-onyx-black/30 text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide">Med: 42</span>
+            <span className="inline-flex items-center gap-1 bg-tw-onyx-black/15 text-tw-onyx-black/60 px-2 py-0.5 rounded text-[10px] font-bold tracking-wide">Low: 68</span>
+          </div>
+        </div>
+
+        {/* Card 3 */}
+        <div className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 hover:shadow-md transition-shadow">
+          <div className="flex items-start justify-between mb-3">
+            <h3 className="font-sans font-semibold text-xs text-tw-onyx-black/60 leading-snug pr-2 uppercase tracking-wide">Avg. Time to Resolution</h3>
+            <div className="p-2 rounded-lg bg-tw-sapphire-blue/10 shrink-0">
+              <i className="ri-time-line text-tw-sapphire-blue text-lg" />
+            </div>
+          </div>
+          <div className="font-sans font-bold text-3xl text-tw-sapphire-blue">4.2 <span className="text-lg font-normal text-tw-onyx-black/40">Days</span></div>
+          <p className="mt-2 text-xs font-sans text-tw-onyx-black/50 leading-snug">Optimized vs 14-day baseline</p>
+        </div>
+
+        {/* Card 4 */}
+        <div className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 hover:shadow-md transition-shadow">
+          <div className="flex items-start justify-between mb-3">
+            <h3 className="font-sans font-semibold text-xs text-tw-onyx-black/60 leading-snug pr-2 uppercase tracking-wide">Source Alignment Coverage</h3>
+            <div className="p-2 rounded-lg bg-tw-amethyst-purple/10 shrink-0">
+              <i className="ri-links-line text-tw-amethyst-purple text-lg" />
+            </div>
+          </div>
+          <div className="mt-1 space-y-2">
+            {[
+              { label: "Design ↔ Tokens", pct: 95, color: "bg-tw-jade-green" },
+              { label: "Tokens ↔ Code", pct: 78, color: "bg-tw-sapphire-blue" },
+              { label: "Code ↔ Docs", pct: 64, color: "bg-tw-turmeric-yellow" },
+            ].map((item, i) => (
+              <div key={i}>
+                <div className="flex justify-between text-[11px] font-sans mb-0.5">
+                  <span className="text-tw-onyx-black/60">{item.label}</span>
+                  <span className="font-semibold text-tw-onyx-black">{item.pct}%</span>
+                </div>
+                <div className="h-1.5 w-full bg-tw-mist-gray rounded-full overflow-hidden">
+                  <div style={{ width: `${item.pct}%` }} className={`h-full ${item.color} rounded-full`} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* MIGRATION TRACKER */}
-      <section className="bg-white rounded-xl p-6 shadow-sm border border-tw-onyx-black/5">
-        <div className="mb-6">
-          <h3 className="font-serif font-bold text-xl text-tw-onyx-black">
-            Design System Migration Tracker
-          </h3>
-          <p className="font-sans font-normal text-sm text-tw-onyx-black/60 mt-1">
-            V1 → V2 Deprecation Progress Across Enterprise
-          </p>
-        </div>
+      {/* ROW 2: DRIFT DISTRIBUTION & DEBT ACCUMULATION */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Left: Drift Distribution */}
+        <div className="bg-white rounded-xl p-6 shadow-sm border border-tw-onyx-black/5">
+          <h3 className="font-serif font-bold text-lg text-tw-onyx-black mb-1">Ecosystem Drift Distribution</h3>
+          <p className="text-xs font-sans text-tw-onyx-black/50 mb-5">Category breakdown across all scanned repositories</p>
 
-        <div className="space-y-5">
-          {[
-            { name: "Customer Experience", v1: 35, v2: 65 },
-            { name: "Payment Systems", v1: 20, v2: 80 },
-            { name: "Admin & Internal", v1: 55, v2: 45 },
-            { name: "Mobile Platform", v1: 10, v2: 90 },
-            { name: "Partner Integrations", v1: 70, v2: 30 }
-          ].map((domain, i) => (
-            <div key={i} className="flex flex-col gap-2">
-              <div className="flex justify-between text-sm font-sans">
-                <span className="font-semibold text-tw-onyx-black">{domain.name}</span>
-                <span className="text-tw-onyx-black/60">
-                  <span className="text-tw-flamingo-pink font-medium">{domain.v1}%</span> / <span className="text-tw-jade-green font-medium">{domain.v2}%</span>
-                </span>
+          <div className="space-y-4">
+            {[
+              { label: "Token Drift", pct: 45, color: "bg-tw-flamingo-pink", count: 65, cross: "Design-to-Code" },
+              { label: "Component Drift", pct: 30, color: "bg-tw-turmeric-yellow", count: 42, cross: "Token-to-Code" },
+              { label: "Documentation Drift", pct: 25, color: "bg-tw-sapphire-blue", count: 18, cross: "Docs-to-Code" },
+            ].map((item, i) => (
+              <div key={i}>
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="font-sans font-semibold text-sm text-tw-onyx-black">{item.label}</span>
+                  <span className="font-sans font-bold text-sm text-tw-onyx-black">{item.pct}%</span>
+                </div>
+                <div className="h-2.5 w-full bg-tw-mist-gray rounded-full overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${item.pct}%` }}
+                    transition={{ duration: 0.8, delay: i * 0.15, ease: "easeOut" }}
+                    className={`h-full ${item.color} rounded-full`}
+                  />
+                </div>
+                <div className="mt-1 text-[11px] font-sans text-tw-onyx-black/45">
+                  {item.cross}: <span className="font-semibold text-tw-onyx-black/60">{item.count} instances</span>
+                </div>
               </div>
-              <div className="h-3 w-full bg-tw-mist-gray rounded-full overflow-hidden flex">
-                <div style={{ width: `${domain.v2}%` }} className="bg-tw-jade-green h-full" />
-                <div style={{ width: `${domain.v1}%` }} className="bg-tw-flamingo-pink h-full" />
-              </div>
+            ))}
+          </div>
+
+          <div className="mt-5 pt-4 border-t border-tw-onyx-black/5 grid grid-cols-3 gap-2 text-center">
+            <div>
+              <div className="font-sans font-bold text-lg text-tw-flamingo-pink">65</div>
+              <div className="text-[10px] text-tw-onyx-black/50 font-sans">Design-to-Code</div>
             </div>
-          ))}
-        </div>
-
-        <div className="mt-6 pt-4 border-t border-tw-onyx-black/5 flex gap-6 text-sm font-sans font-medium">
-          <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-sm bg-tw-jade-green" />
-            <span className="text-tw-onyx-black/70">Design System V2 (Active)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-sm bg-tw-flamingo-pink" />
-            <span className="text-tw-onyx-black/70">Design System V1 (Deprecated)</span>
+            <div>
+              <div className="font-sans font-bold text-lg text-tw-turmeric-yellow">42</div>
+              <div className="text-[10px] text-tw-onyx-black/50 font-sans">Token-to-Code</div>
+            </div>
+            <div>
+              <div className="font-sans font-bold text-lg text-tw-sapphire-blue">18</div>
+              <div className="text-[10px] text-tw-onyx-black/50 font-sans">Docs-to-Code</div>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* REPOSITORY TABLE */}
-      <section className="bg-white rounded-xl shadow-sm border border-tw-onyx-black/5 overflow-hidden">
-        <div className="p-6 border-b border-tw-onyx-black/5">
-          <h3 className="font-serif font-bold text-xl text-tw-onyx-black">
-            Active Repository Drift Status
-          </h3>
+        {/* Right: Design Debt Accumulation */}
+        <div className="bg-white rounded-xl p-6 shadow-sm border border-tw-onyx-black/5">
+          <h3 className="font-serif font-bold text-lg text-tw-onyx-black mb-1">Design Debt Accumulation Trend</h3>
+          <p className="text-xs font-sans text-tw-onyx-black/50 mb-5">Historical backlog growth prior to observability activation</p>
+
+          <div className="flex items-end gap-3 h-36 px-2">
+            {[
+              { month: "Jan", value: 25 },
+              { month: "Feb", value: 40 },
+              { month: "Mar", value: 61 },
+              { month: "Apr", value: 85 },
+              { month: "May", value: 127 },
+            ].map((bar, i) => {
+              const maxVal = 127;
+              const heightPct = (bar.value / maxVal) * 100;
+              const isLast = i === 4;
+              return (
+                <div key={i} className="flex-1 flex flex-col items-center gap-1.5">
+                  <span className={`text-[11px] font-sans font-bold ${isLast ? "text-tw-flamingo-pink" : "text-tw-onyx-black/50"}`}>
+                    {bar.value}
+                  </span>
+                  <div className="w-full flex items-end" style={{ height: "100px" }}>
+                    <motion.div
+                      initial={{ height: 0 }}
+                      animate={{ height: `${heightPct}%` }}
+                      transition={{ duration: 0.7, delay: i * 0.1, ease: "easeOut" }}
+                      className={`w-full rounded-t-md ${isLast ? "bg-tw-flamingo-pink" : "bg-tw-sapphire-blue/40"}`}
+                    />
+                  </div>
+                  <span className="text-[11px] font-sans text-tw-onyx-black/50">{bar.month}</span>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-4 flex items-center gap-2 bg-tw-flamingo-pink/8 border border-tw-flamingo-pink/20 rounded-lg px-3 py-2">
+            <i className="ri-arrow-up-line text-tw-flamingo-pink text-sm" />
+            <span className="text-xs font-sans font-semibold text-tw-flamingo-pink">Increasing Debt Trend — observability activation recommended</span>
+          </div>
         </div>
-        
-        <div className="overflow-x-auto">
-          <table className="w-full text-left font-sans">
-            <thead>
-              <tr className="bg-tw-mist-gray/50 text-tw-onyx-black/60 text-sm font-semibold border-b border-tw-onyx-black/5">
-                <th className="py-3 px-6">Repo Name</th>
-                <th className="py-3 px-6">Active Branch</th>
-                <th className="py-3 px-6">Drift Status</th>
-                <th className="py-3 px-6">Last Periodic Scan</th>
-              </tr>
-            </thead>
-            <tbody className="text-sm">
-              {[
-                { repo: "customer-onboarding-ui", branch: "feature/auth-redesign", status: "CRITICAL", color: "bg-tw-flamingo-pink", date: "2024-01-15 09:23 UTC" },
-                { repo: "payment-gateway-frontend", branch: "main", status: "WARNING", color: "bg-tw-turmeric-yellow", date: "2024-01-15 08:47 UTC" },
-                { repo: "admin-dashboard", branch: "feature/v2-migration", status: "COMPLIANT", color: "bg-tw-jade-green", date: "2024-01-15 10:01 UTC" },
-                { repo: "partner-portal-ui", branch: "develop", status: "WARNING", color: "bg-tw-turmeric-yellow", date: "2024-01-15 07:30 UTC" }
-              ].map((row, i) => (
-                <tr key={i} className="border-b border-tw-onyx-black/5 hover:bg-tw-mist-gray/30 transition-colors">
-                  <td className="py-4 px-6 font-semibold text-tw-onyx-black">{row.repo}</td>
-                  <td className="py-4 px-6 font-mono text-xs text-tw-onyx-black/70 bg-tw-mist-gray/50 rounded inline-block mt-3 ml-6">{row.branch}</td>
-                  <td className="py-4 px-6">
-                    <span className={`inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-wider text-white ${row.color}`}>
-                      {row.status}
-                    </span>
-                  </td>
-                  <td className="py-4 px-6 text-tw-onyx-black/60">{row.date}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      </div>
+
+      {/* ROW 3: HIGH-RISK FINDINGS & AI INSIGHTS */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Left: High-Risk Alerts */}
+        <div className="bg-white rounded-xl p-6 shadow-sm border border-tw-onyx-black/5">
+          <h3 className="font-serif font-bold text-lg text-tw-onyx-black mb-1">Recent High-Risk Drift Alerts</h3>
+          <p className="text-xs font-sans text-tw-onyx-black/50 mb-4">Latest critical and high severity findings</p>
+
+          <div className="space-y-0 divide-y divide-tw-onyx-black/5">
+            {[
+              { severity: "CRITICAL", color: "bg-tw-flamingo-pink", type: "Token Drift", component: "Button", icon: "ri-coin-line", iconColor: "text-tw-flamingo-pink" },
+              { severity: "HIGH", color: "bg-tw-turmeric-yellow", type: "Component Drift", component: "Data Grid", icon: "ri-layout-line", iconColor: "text-tw-turmeric-yellow" },
+              { severity: "HIGH", color: "bg-tw-turmeric-yellow", type: "Accessibility Drift", component: "Form Input", icon: "ri-accessibility-line", iconColor: "text-tw-turmeric-yellow" },
+            ].map((alert, i) => (
+              <div key={i} className="flex items-center gap-4 py-3.5">
+                <span className={`${alert.color} text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide shrink-0`}>
+                  {alert.severity}
+                </span>
+                <i className={`${alert.icon} ${alert.iconColor} text-base shrink-0`} />
+                <div className="flex-1 min-w-0">
+                  <div className="font-sans font-semibold text-sm text-tw-onyx-black">{alert.type}</div>
+                  <div className="font-sans text-xs text-tw-onyx-black/50">Component: <span className="font-mono text-tw-onyx-black/70">{alert.component}</span></div>
+                </div>
+                <i className="ri-arrow-right-s-line text-tw-onyx-black/25" />
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
+
+        {/* Right: AI Insights */}
+        <div className="bg-tw-wave-blue rounded-xl p-6 border border-tw-sapphire-blue/30 shadow-sm">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="p-2 bg-tw-sapphire-blue/20 rounded-lg">
+              <i className="ri-brain-line text-tw-sapphire-blue text-lg" />
+            </div>
+            <div>
+              <h3 className="font-serif font-bold text-lg text-white">AI Emerging Patterns</h3>
+              <p className="text-[11px] font-sans text-white/50">Multi-Agent insight synthesis</p>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {[
+              "38% of new visual drift originates from custom Data Grid variants.",
+              "Token drift instances increased 24% after recent rebranding pipeline updates.",
+              "Documentation drift is heavily concentrated in legacy onboarding UI components.",
+            ].map((insight, i) => (
+              <div key={i} className="flex gap-3 bg-white/5 border border-tw-sapphire-blue/20 rounded-lg p-3">
+                <div className="mt-0.5 shrink-0 w-1.5 h-1.5 rounded-full bg-tw-sapphire-blue mt-1.5" />
+                <p className="font-sans text-sm text-white/80 leading-relaxed">{insight}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex items-center gap-2 text-tw-sapphire-blue/70">
+            <i className="ri-time-line text-xs" />
+            <span className="text-[11px] font-sans">Last synthesized: nightly batch • 02:14 UTC</span>
+          </div>
+        </div>
+      </div>
     </motion.div>
   );
 }

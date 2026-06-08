@@ -1,0 +1,57 @@
+Revise the current React and Tailwind CSS application to transform it into the official "AI/works™ Control Plane Developer Portal" featuring the DriftSense capability module. The application must strictly use Thoughtworks brand styles: Wave Blue (#003D4F) for major wrappers/headers, Mist Gray (#EDF1F3) for canvas panels, Talc White (#FFFFFF) for content cards, Flamingo Pink (#F2617A) for critical errors, Jade Green (#6B9E78) for success states, Sapphire Blue (#47A1AD) for buttons/active tabs, Amethyst Purple (#634F7D) for AI processing states, and Turmeric Yellow (#CC850A) for warnings. Use Bitter Bold for headlines, Inter for body copy, and Remix Icons. No emojis.
+
+Maintain the left sidebar layout with two tabs, but completely overhaul the content and data nodes to match the following precise criteria:
+
+### SIDEBAR COMPONENT
+- Top Logo/Header: "AI/works™ Control Plane" with a sub-label reading "DriftSense™ Module".
+- Sidebar Navigation Tabs:
+  1. Tab 1: "Ecosystem Observability Dashboard" (Icon: ri-dashboard-3-line)
+  2. Tab 2: "Spec-to-Code Pipeline Gate" (Icon: ri-git-pull-request-line)
+- Bottom Badge: "Telemetry State: Policy Aligned" inside a clean pill.
+
+---
+
+### TAB 1: ECOSYSTEM OBSERVABILITY DASHBOARD (REACTIVE CONTROL PLANE VIEW)
+This view visualizes data aggregated from scheduled nightly batch scans across all enterprise repositories. Organize this page cleanly into the following three distinct rows:
+
+1. ROW 1: EXECUTIVE HEALTH SUMMARY CARDS (4 Grid Cards)
+   - Card 1: "Design System Health Score" -> Display large text "82 / 100". Add a small subtitle badge using Jade Green text: "Healthy ↑ +6 this month".
+   - Card 2: "Active Drift Backlog" -> Display large text "127 Active Drifts". Below it, show a horizontal micro-badge layout tracking the exact severity split: "Critical: 3 (Flamingo Pink) | High: 14 (Turmeric Yellow) | Med: 42 | Low: 68".
+   - Card 3: "Average Time to Resolution" -> Display large text "4.2 Days". Subtext: "Optimized vs 14-day baseline".
+   - Card 4: "Source Alignment Coverage" -> Display a list of multi-source confidence tiers: "Design ↔ Tokens: 95% | Tokens ↔ Code: 78% | Code ↔ Docs: 64%".
+
+2. ROW 2: DRIFT DISTRIBUTION & ACCUMULATION (2-Column Layout)
+   - Left Card ("Ecosystem Drift Distribution"): Show a clean visual list with tracking bars representing the category breakdown: Token Drift (45%), Component Drift (30%), and Documentation Drift (25%). Include cross-reference counts: "Design-to-Code: 65 | Token-to-Code: 42 | Docs-to-Code: 18".
+   - Right Card ("Design Debt Accumulation Trend"): Show a stylized historical backlog timeline tracking growth before observability activation: "Jan: 25 | Feb: 40 | Mar: 61 | Apr: 85 | May: 127" marked with an "↑ Increasing Debt Trend" notice.
+
+3. ROW 3: RECENT HIGH-RISK FINDINGS & AI INSIGHTS (2-Column Layout)
+   - Left Card ("Recent High-Risk Drift Alerts"): A clean borderless table showing 3 rows:
+     * [Critical Badge] | Token Drift | Component: Button
+     * [High Badge] | Component Drift | Component: Data Grid
+     * [High Badge] | Accessibility Drift | Component: Form Input
+   - Right Card ("AI Emerging Patterns & Insights"): A Wave Blue container with Sapphire Blue borders displaying three text bullets:
+     * "• 38% of new visual drift originates from custom Data Grid variants."
+     * "• Token drift instances increased 24% after recent rebranding pipeline updates."
+     * "• Documentation drift is heavily concentrated in legacy onboarding UI components."
+
+---
+
+### TAB 2: SPEC-TO-CODE PIPELINE GATE (PROACTIVE PR #402 CHECK)
+This view simulates the real-time Guardrail intercepting code changes before they can be merged.
+
+1. CONTEXT HEADER: Display "AI/works™ Spec-to-Code Guardrail Check / PR #402". Subtext: "Triggered by Automated Delivery Agent."
+2. CODE DIFF CONTAINER: A clean, code-editor-styled canvas showing lines of frontend code. Inside the panel, highlight a line in a soft Flamingo Pink background indicating a Token Bypass error:
+   - Line text: `color: '#4285F4'; // Error: Primitive value used directly`
+3. THE ACTION CTA: Place a sleek Sapphire Blue button at the top right of the diff panel labeled: "Trigger AI Drift Validation".
+4. INTERACTIVE PROCESSING TIMELINE:
+   - When clicked, simulate the 60-second execution constraint using a 4-second loading frame styled in Amethyst Purple log typography. Display these sequential lines one-by-one:
+     * "[KNOWLEDGE FABRIC] Ingesting design system choices and token specs..."
+     * "[SCANNING] Running multi-agent validation engine for Token, Component, and Doc Drift..."
+     * "[EVALUATING] Cross-referencing implementation against master design references..."
+     * "[SUCCESS] Scan complete. 3 violations found. Confidence threshold: 94.2%."
+5. BOT REMEDIATION REPORT CARD:
+   - Once loading finishes, present a beautifully formatted verification block designed to look like an automated pull request comment, clearly breaking down findings into three items:
+     * **Token Drift (High Severity):** Primitive color `#4285F4` used instead of design token configuration. Recommendation: Replace with `var(--color-semantic-primary-default)`.
+     * **Component Drift (Medium Severity):** Structural mismatch detected on custom element. Button wrapper is missing its required icon variant constraint.
+     * **Documentation Drift (Low Severity):** Implemented component variant is currently missing from corresponding Storybook reference files.
+   - Include a green action button labeled "Accept & Auto-Remediate Fix". Clicking this button must instantly replace the red code line in the editor block above with a clean Jade Green line displaying the correct code: `color: var(--color-semantic-primary-default);` and clear the error status check mark.
