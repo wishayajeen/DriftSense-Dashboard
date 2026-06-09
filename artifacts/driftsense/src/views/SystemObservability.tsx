@@ -77,7 +77,6 @@ export function SystemObservability() {
             {[
               { label: "Design ↔ Tokens", pct: 95, color: "bg-tw-jade-green" },
               { label: "Tokens ↔ Code", pct: 78, color: "bg-tw-sapphire-blue" },
-              { label: "Code ↔ Docs", pct: 64, color: "bg-tw-turmeric-yellow" },
             ].map((item, i) => (
               <div key={i}>
                 <div className="flex justify-between text-[11px] font-sans mb-0.5">
