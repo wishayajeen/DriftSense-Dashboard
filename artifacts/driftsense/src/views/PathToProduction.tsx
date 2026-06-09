@@ -6,8 +6,6 @@ export function PathToProduction() {
   const [logs, setLogs] = useState<string[]>([]);
   const [remediated, setRemediated] = useState(false);
   const [remediatedComponent, setRemediatedComponent] = useState(false);
-  const [diffCollapsed, setDiffCollapsed] = useState(false);
-
   const processingLogs = [
     "[KNOWLEDGE FABRIC] Ingesting design system choices and token specs...",
     "[SCANNING] Running multi-agent validation engine for Token, Component, and Doc Drift...",
@@ -27,43 +25,6 @@ export function PathToProduction() {
       setAnalysisState("complete");
     }, 750 * processingLogs.length + 500);
   };
-
-  const diffLines = [
-    { no: "1",  code: "import React from 'react';" },
-    { no: "2",  code: "" },
-    { no: "3",  code: "const CheckoutSummary = ({ items, total }) => {" },
-    { no: "4",  code: "  return (" },
-    { no: "5",  code: "    <div style={{" },
-    { no: "6",  code: "      padding: '23px',", highlight: "warning" as const },
-    { no: "7",  code: "      backgroundColor: '#f9fafb'," },
-    { no: "8",  code: "    }}>" },
-    {
-      no: "9",
-      code: remediated
-        ? "      <div style={{ color: var(--color-semantic-primary-default) }}>"
-        : "      <div style={{ color: '#4285F4'; // Error: Primitive value used directly",
-      highlight: (remediated ? "success" : "danger") as "success" | "danger",
-    },
-    { no: "10", code: "        {items.map(item => (" },
-    {
-      no: "11",
-      code: remediatedComponent
-        ? "          <Card key={item.id}>"
-        : "          <div key={item.id} className=\"custom-wrapper\">",
-      highlight: (remediatedComponent ? "success" : "warning") as "success" | "warning",
-    },
-    { no: "12", code: "            <span>{item.name}</span>" },
-    { no: "13", code: "            <span>{item.price}</span>" },
-    { no: "14", code: "          </div>" },
-    { no: "15", code: "        ))}" },
-    { no: "16", code: "      </div>" },
-    { no: "17", code: "      <div className=\"checkout-total\">" },
-    { no: "18", code: "        Total: {total}" },
-    { no: "19", code: "      </div>" },
-    { no: "20", code: "    </div>" },
-    { no: "21", code: "  );" },
-    { no: "22", code: "};" },
-  ];
 
   return (
     <motion.div
@@ -87,8 +48,12 @@ export function PathToProduction() {
         </div>
       </div>
 
-      {/* CONTEXT HEADER */}
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 flex items-center justify-between">
+      {/* CONTEXT HEADER — click to trigger analysis */}
+      <div
+        onClick={analysisState === "idle" ? handleTriggerAnalysis : undefined}
+        className={`bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 flex items-center justify-between transition-all
+          ${analysisState === "idle" ? "cursor-pointer hover:shadow-md hover:border-tw-sapphire-blue/30 group" : ""}`}
+      >
         <div className="flex items-center gap-4">
           <div className="w-10 h-10 rounded-full bg-tw-sapphire-blue/10 flex items-center justify-center shrink-0">
             <i className="ri-git-pull-request-line text-tw-sapphire-blue text-xl" />
@@ -120,88 +85,19 @@ export function PathToProduction() {
           </div>
         </div>
         <div className="flex flex-col items-end gap-2">
-          <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
-            <i className="ri-error-warning-line" />
-            3 violations detected
-          </span>
-          <span className="text-xs font-sans text-tw-onyx-black/40">checkout-component.tsx</span>
-        </div>
-      </div>
-
-      {/* CODE DIFF PANEL */}
-      <div className="bg-[#1e1e2e] rounded-xl shadow-lg border border-tw-onyx-black/10 overflow-hidden relative">
-        {analysisState === "idle" && (
-          <div className="absolute top-4 right-4 z-10">
-            <button
-              onClick={handleTriggerAnalysis}
-              data-testid="btn-trigger-analysis"
-              className="bg-tw-sapphire-blue hover:bg-[#3d8c97] text-white font-sans font-bold py-2.5 px-5 rounded-lg shadow-md transition-all flex items-center gap-2 hover:scale-[1.02] active:scale-95"
-            >
-              <i className="ri-scan-line text-lg" />
-              Trigger AI Drift Validation
-            </button>
-          </div>
-        )}
-
-        <div className="bg-[#181825] px-4 py-3 flex items-center gap-3 border-b border-white/10">
-          <i className="ri-file-copy-line text-white/40 text-sm" />
-          <span className="font-mono text-sm text-white/75">checkout-component.tsx</span>
-          {analysisState === "complete" && (
-            <span className="flex items-center gap-1.5 bg-tw-flamingo-pink/15 text-tw-flamingo-pink text-[11px] font-bold px-2 py-0.5 rounded-full border border-tw-flamingo-pink/25">
+          {analysisState === "idle" ? (
+            <span className="bg-tw-sapphire-blue/10 text-tw-sapphire-blue border border-tw-sapphire-blue/20 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide flex items-center gap-1.5 group-hover:bg-tw-sapphire-blue group-hover:text-white transition-all">
+              <i className="ri-scan-line" />
+              Run Guardrail Scan
+            </span>
+          ) : (
+            <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
               <i className="ri-error-warning-line" />
               3 violations detected
             </span>
           )}
-          <button
-            onClick={() => setDiffCollapsed(c => !c)}
-            className="ml-auto flex items-center gap-1.5 text-white/40 hover:text-white/70 transition-colors text-xs font-sans"
-          >
-            <i className={`${diffCollapsed ? "ri-arrow-down-s-line" : "ri-arrow-up-s-line"} text-base`} />
-            {diffCollapsed ? "Expand" : "Collapse"}
-          </button>
+          <span className="text-xs font-sans text-tw-onyx-black/40">checkout-component.tsx</span>
         </div>
-
-        <AnimatePresence initial={false}>
-          {!diffCollapsed && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeInOut" }}
-              className="overflow-hidden"
-            >
-              <div className="p-4 font-mono text-sm text-[#cdd6f4] leading-relaxed overflow-x-auto whitespace-pre">
-                <div className="table w-full">
-                  {diffLines.map((line, i) => (
-                    <div key={i} className={`table-row ${
-                      line.highlight === "danger"  ? "bg-[#311c22] border-l-2 border-tw-flamingo-pink" :
-                      line.highlight === "warning" ? "bg-[#2a241b] border-l-2 border-tw-turmeric-yellow" :
-                      line.highlight === "success" ? "bg-[#1b2b22] border-l-2 border-tw-jade-green" :
-                      "border-l-2 border-transparent"
-                    }`}>
-                      <div className="table-cell px-4 py-0.5 text-white/25 text-right w-10 select-none border-r border-white/8">
-                        {line.no}
-                      </div>
-                      <div className="table-cell px-4 py-0.5 pl-5">
-                        {line.highlight === "danger"  && <span className="text-tw-flamingo-pink select-none">- </span>}
-                        {line.highlight === "success" && <span className="text-tw-jade-green select-none">+ </span>}
-                        <span className={
-                          line.highlight === "danger"  ? "text-tw-flamingo-pink" :
-                          line.highlight === "success" ? "text-tw-jade-green" :
-                          line.highlight === "warning" ? "text-tw-turmeric-yellow" : ""
-                        }>{line.code}</span>
-                        {line.highlight === "danger" && !remediated && <span className="text-tw-flamingo-pink/50 ml-6 text-xs italic" />}
-                        {line.highlight === "warning" && line.no === "6" && <span className="text-tw-turmeric-yellow/50 ml-6 text-xs italic">← non-standard spacing value</span>}
-                        {line.highlight === "warning" && line.no === "11" && !remediatedComponent && <span className="text-tw-turmeric-yellow/50 ml-6 text-xs italic">← unapproved layout wrapper</span>}
-                        {line.highlight === "success" && line.no === "11" && remediatedComponent && <span className="text-tw-jade-green/50 ml-6 text-xs italic">← replaced with approved Card</span>}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       {/* PROCESSING TERMINAL */}
