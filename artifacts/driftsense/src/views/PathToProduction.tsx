@@ -276,22 +276,35 @@ export function PathToProduction() {
                   </div>
                 </div>
 
-                {/* Sources */}
+                {/* Confidence & Detection Metadata */}
                 <div className="px-5 py-4 border-b border-tw-onyx-black/6">
-                  <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Sources</div>
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-sans text-tw-onyx-black/70">
-                      <i className="ri-book-2-line text-tw-amethyst-purple text-base" />
-                      <span>Master Design System</span>
-                      <span className="bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold">v1.2</span>
+                  <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Confidence & Detection Metadata</div>
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Detection Confidence</div>
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1 h-1.5 bg-tw-mist-gray rounded-full overflow-hidden">
+                          <div className="h-full bg-tw-jade-green rounded-full" style={{ width: '96%' }} />
+                        </div>
+                        <span className="font-sans font-bold text-sm text-tw-jade-green shrink-0">96%</span>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 text-sm font-sans text-tw-onyx-black/70">
-                      <i className="ri-file-text-line text-tw-sapphire-blue text-base" />
-                      <span>Token Specification</span>
+                    <div>
+                      <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Detected By</div>
+                      <div className="flex items-center gap-1.5">
+                        <i className="ri-robot-line text-tw-sapphire-blue text-sm" />
+                        <span className="font-sans font-semibold text-sm text-tw-onyx-black/75">DriftSense Token Analyzer</span>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 text-sm font-sans text-tw-onyx-black/70">
-                      <i className="ri-code-s-slash-line text-tw-turmeric-yellow text-base" />
-                      <span>PR #402</span>
+                    <div>
+                      <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Drift Type</div>
+                      <div className="flex items-center gap-1 flex-wrap">
+                        <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-1.5 py-0.5 rounded text-[10px] font-bold">Token Drift</span>
+                        <span className="text-tw-onyx-black/30 text-xs">›</span>
+                        <span className="bg-tw-onyx-black/5 text-tw-onyx-black/55 px-1.5 py-0.5 rounded text-[10px] font-semibold">Color</span>
+                        <span className="text-tw-onyx-black/30 text-xs">›</span>
+                        <span className="bg-tw-onyx-black/5 text-tw-onyx-black/55 px-1.5 py-0.5 rounded text-[10px] font-semibold">Token Bypass</span>
+                      </div>
                     </div>
                   </div>
                 </div>
