@@ -35,17 +35,11 @@ export function PathToProduction() {
       className="max-w-6xl mx-auto space-y-6 pb-12"
     >
       {/* PAGE HEADER */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="font-serif font-bold text-2xl text-tw-wave-blue leading-tight">PR Guardrail Check</h1>
-          <p className="font-sans text-sm text-tw-onyx-black/45 mt-0.5">Spec-to-Code Pipeline Gate — AI/works™ Control Plane</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="bg-tw-onyx-black/6 text-tw-onyx-black/50 border border-tw-onyx-black/10 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide flex items-center gap-1.5">
-            <i className="ri-file-list-3-line" />
-            1 result
-          </span>
-        </div>
+      <div className="flex items-center">
+        <button className="flex items-center gap-1.5 text-tw-onyx-black/50 hover:text-tw-wave-blue transition-colors font-sans text-sm font-semibold">
+          <i className="ri-arrow-left-line text-base" />
+          Back
+        </button>
       </div>
 
       {/* CONTEXT HEADER — click to trigger analysis */}
