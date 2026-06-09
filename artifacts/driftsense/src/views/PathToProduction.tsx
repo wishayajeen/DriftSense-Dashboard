@@ -81,7 +81,7 @@ export function PathToProduction() {
           </div>
           <div>
             <h2 className="font-sans font-bold text-xl text-tw-onyx-black leading-tight">
-              AI/works™ Spec-to-Code Guardrail Check <span className="text-tw-onyx-black/40 font-normal">/ PR #402</span>
+              System Drifts Founded <span className="text-tw-onyx-black/40 font-normal">/ PR #402</span>
             </h2>
             <p className="font-sans text-sm text-tw-onyx-black/50 mt-0.5">
               Triggered by <span className="font-mono text-tw-onyx-black/70 bg-tw-mist-gray px-1.5 py-0.5 rounded text-xs">Automated Delivery Agent</span>
