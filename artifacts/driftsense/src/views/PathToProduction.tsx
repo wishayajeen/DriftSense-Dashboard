@@ -83,9 +83,10 @@ export function PathToProduction() {
             <h2 className="font-sans font-bold text-xl text-tw-onyx-black leading-tight">
               System Drifts Founded <span className="text-tw-onyx-black/40 font-normal">/ PR #402</span>
             </h2>
-            <p className="font-sans text-sm text-tw-onyx-black/50 mt-0.5">
-              Triggered by <span className="font-mono text-tw-onyx-black/70 bg-tw-mist-gray px-1.5 py-0.5 rounded text-xs">Automated Delivery Agent</span>
-            </p>
+            <div className="flex items-center gap-2 mt-0.5">
+              <span className="bg-tw-jade-green/15 text-tw-jade-green border border-tw-jade-green/30 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">OPEN</span>
+              <p className="font-sans text-sm text-tw-onyx-black/50">Triggered by Automated Delivery Agent</p>
+            </div>
             <div className="flex items-center gap-1.5 mt-2 flex-wrap">
               <span className="text-xs font-sans text-tw-onyx-black/40">Sources:</span>
               <i className="ri-palette-line text-tw-amethyst-purple text-xs" />
