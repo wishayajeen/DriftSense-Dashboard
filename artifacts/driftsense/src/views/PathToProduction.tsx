@@ -293,7 +293,7 @@ export function PathToProduction() {
                       <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Detected By</div>
                       <div className="flex items-center gap-1.5">
                         <i className="ri-robot-line text-tw-sapphire-blue text-sm" />
-                        <span className="font-sans font-semibold text-sm text-tw-onyx-black/75">DriftSense Token Analyzer</span>
+                        <span className="font-sans font-semibold text-sm text-tw-onyx-black/75">Automated Delivery Agent</span>
                       </div>
                     </div>
                     <div>
