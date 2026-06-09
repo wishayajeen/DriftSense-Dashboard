@@ -6,7 +6,6 @@ export function PathToProduction() {
   const [logs, setLogs] = useState<string[]>([]);
   const [remediated, setRemediated] = useState(false);
   const [remediatedComponent, setRemediatedComponent] = useState(false);
-  const [remediatedDocs, setRemediatedDocs] = useState(false);
 
   const processingLogs = [
     "[KNOWLEDGE FABRIC] Ingesting design system choices and token specs...",
@@ -269,43 +268,6 @@ export function PathToProduction() {
                   {remediatedComponent && (
                     <span className="text-tw-jade-green text-sm font-sans font-medium">
                       Component drift resolved. custom-wrapper replaced with Card.
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* FINDING 3 — Documentation Drift */}
-              <div className="rounded-lg p-5 border border-tw-onyx-black/6 bg-tw-mist-gray/15">
-                <div className="flex items-start justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <i className="ri-book-open-line text-tw-sapphire-blue text-lg" />
-                    <h4 className="font-sans font-semibold text-tw-onyx-black">Documentation Drift: Missing Storybook Reference</h4>
-                  </div>
-                  <span className="bg-tw-sapphire-blue text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide shrink-0 ml-3">LOW SEVERITY</span>
-                </div>
-                <p className="font-sans text-sm text-tw-onyx-black/65 mb-4 leading-relaxed">
-                  The implemented <code className="bg-tw-mist-gray px-1 rounded font-mono text-xs">CheckoutSummary</code> component variant is currently missing from the corresponding Storybook reference files. All new component variants must be registered in the AI/works Component Registry before merging to production.
-                </p>
-                <div className="bg-[#1e1e2e] rounded-md p-3 font-mono text-sm text-[#cdd6f4] mb-4">
-                  <div><span className="text-tw-jade-green/70">+</span> <span className="text-tw-jade-green">{'// packages/storybook/src/CheckoutSummary.stories.tsx'}</span></div>
-                  <div className="mt-1"><span className="text-tw-jade-green/70">+</span> <span className="text-tw-jade-green">{"import { CheckoutSummary } from '../components/CheckoutSummary';"}</span></div>
-                  <div className="mt-1"><span className="text-tw-jade-green/70">+</span> <span className="text-tw-jade-green">{"export default { title: 'Commerce/CheckoutSummary', component: CheckoutSummary };"}</span></div>
-                  <div className="mt-1"><span className="text-tw-jade-green/70">+</span> <span className="text-tw-jade-green">{"export const Default = () => <CheckoutSummary items={[]} total={0} />;"}</span></div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => setRemediatedDocs(true)}
-                    disabled={remediatedDocs}
-                    data-testid="btn-remediate-docs"
-                    className={`font-sans font-bold py-2 px-4 rounded-md transition-all flex items-center gap-2 text-sm
-                      ${remediatedDocs ? "bg-tw-mist-gray text-tw-onyx-black/35 cursor-not-allowed" : "bg-tw-jade-green hover:bg-[#52825e] text-white shadow-sm"}`}
-                  >
-                    <i className={remediatedDocs ? "ri-check-double-line" : "ri-check-line"} />
-                    {remediatedDocs ? "Remediated" : "Accept & Auto-Remediate Fix"}
-                  </button>
-                  {remediatedDocs && (
-                    <span className="text-tw-jade-green text-sm font-sans font-medium">
-                      Documentation drift resolved. Story registered in Component Registry.
                     </span>
                   )}
                 </div>
