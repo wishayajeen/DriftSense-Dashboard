@@ -73,6 +73,20 @@ export function PathToProduction() {
       transition={{ duration: 0.3 }}
       className="max-w-6xl mx-auto space-y-6 pb-12"
     >
+      {/* PAGE HEADER */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="font-serif font-bold text-2xl text-tw-wave-blue leading-tight">PR Guardrail Check</h1>
+          <p className="font-sans text-sm text-tw-onyx-black/45 mt-0.5">Spec-to-Code Pipeline Gate — AI/works™ Control Plane</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1.5 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
+            <i className="ri-error-warning-line" />
+            1 incident
+          </span>
+        </div>
+      </div>
+
       {/* CONTEXT HEADER */}
       <div className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 flex items-center justify-between">
         <div className="flex items-center gap-4">
