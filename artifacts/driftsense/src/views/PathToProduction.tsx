@@ -340,23 +340,102 @@ export function PathToProduction() {
               </div>
 
               {/* FINDING 2 — Component Drift */}
-              <div className="rounded-lg p-5 border border-tw-onyx-black/6 bg-tw-mist-gray/15">
-                <div className="flex items-start justify-between mb-2">
+              <div className="rounded-lg border border-tw-onyx-black/8 bg-tw-mist-gray/15 overflow-hidden">
+                {/* Header */}
+                <div className="flex items-center justify-between px-5 py-4 border-b border-tw-onyx-black/6">
                   <div className="flex items-center gap-2">
                     <i className="ri-layout-line text-tw-turmeric-yellow text-lg" />
                     <h4 className="font-sans font-semibold text-tw-onyx-black">Component Drift: Structural Mismatch Detected</h4>
                   </div>
-                  <span className="bg-tw-turmeric-yellow text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide shrink-0 ml-3">MEDIUM SEVERITY</span>
+                  <span className="bg-tw-turmeric-yellow text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide shrink-0 ml-3">MEDIUM</span>
                 </div>
-                <p className="font-sans text-sm text-tw-onyx-black/65 mb-4 leading-relaxed">
-                  Structural mismatch detected on custom element. The <code className="bg-tw-mist-gray px-1 rounded font-mono text-xs">custom-wrapper</code> div on line 11 bypasses the standard <code className="bg-tw-mist-gray px-1 rounded font-mono text-xs">&lt;Card&gt;</code> layout block — the Button wrapper is missing its required icon variant constraint from the AI/works Design System Component Library.
-                </p>
-                <div className="bg-[#1e1e2e] rounded-md p-3 font-mono text-sm text-[#cdd6f4] mb-4">
-                  <div><span className="text-tw-turmeric-yellow/70">-</span> <span className="text-tw-turmeric-yellow">{'<div key={item.id} className="custom-wrapper">'}</span></div>
-                  <div className="mt-1"><span className="text-tw-jade-green/70">+</span> <span className="text-tw-jade-green">{'<Card key={item.id}>'}</span></div>
-                  <div className="text-white/30 mt-1 text-xs pl-3">{'// from @aiworks/design-system'}</div>
+
+                {/* Expected vs Actual */}
+                <div className="grid grid-cols-2 divide-x divide-tw-onyx-black/8 border-b border-tw-onyx-black/6">
+                  <div className="px-5 py-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40">Expected</div>
+                      <div className="flex items-center gap-1.5">
+                        <i className="ri-layout-grid-line text-tw-amethyst-purple text-xs" />
+                        <span className="text-[11px] font-sans font-semibold text-tw-onyx-black/70">DS Component Library</span>
+                        <span className="bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold">v2.1</span>
+                        <button className="w-5 h-5 flex items-center justify-center rounded hover:bg-tw-mist-gray transition-colors" title="Open source">
+                          <i className="ri-external-link-line text-tw-onyx-black/35 text-xs" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Component name</div>
+                    <div className="font-mono text-sm text-tw-onyx-black">{"<Card>"}</div>
+                  </div>
+                  <div className="px-5 py-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40">Actual</div>
+                      <div className="flex items-center gap-1">
+                        <span className="bg-tw-turmeric-yellow/10 text-tw-turmeric-yellow border border-tw-turmeric-yellow/20 px-1.5 py-0.5 rounded text-[10px] font-bold">PR #402</span>
+                        <span className="text-[11px] font-mono text-tw-onyx-black/50">checkout-component.tsx line 11</span>
+                        <button className="w-5 h-5 flex items-center justify-center rounded hover:bg-tw-mist-gray transition-colors" title="Open source">
+                          <i className="ri-external-link-line text-tw-onyx-black/35 text-xs" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Element found</div>
+                    <div className="font-mono text-sm text-tw-turmeric-yellow font-bold">{"<div className=\"custom-wrapper\">"}</div>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
+
+                {/* Impact */}
+                <div className="px-5 py-4 border-b border-tw-onyx-black/6">
+                  <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-2">Impact</div>
+                  <p className="font-sans text-sm text-tw-onyx-black/65 leading-relaxed">
+                    This custom wrapper bypasses the standard <code className="bg-tw-mist-gray px-1 rounded font-mono text-xs">{"<Card>"}</code> layout block and omits the required icon variant constraint from the AI/works Design System Component Library.
+                  </p>
+                </div>
+
+                {/* Recommended Remediation */}
+                <div className="px-5 py-4 border-b border-tw-onyx-black/6">
+                  <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Recommended Remediation</div>
+                  <div className="bg-[#1e1e2e] rounded-md p-3 font-mono text-sm text-[#cdd6f4]">
+                    <div><span className="text-tw-turmeric-yellow/70 select-none">- </span><span className="text-tw-turmeric-yellow">{'<div key={item.id} className="custom-wrapper">'}</span></div>
+                    <div className="mt-1"><span className="text-tw-jade-green/70 select-none">+ </span><span className="text-tw-jade-green">{'<Card key={item.id}>'}</span></div>
+                    <div className="text-white/30 mt-1 text-xs pl-3">{'// from @aiworks/design-system'}</div>
+                  </div>
+                </div>
+
+                {/* Confidence & Detection Metadata */}
+                <div className="px-5 py-4 border-b border-tw-onyx-black/6">
+                  <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Confidence & Detection Metadata</div>
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Detection Confidence</div>
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1 h-1.5 bg-tw-mist-gray rounded-full overflow-hidden">
+                          <div className="h-full bg-tw-jade-green rounded-full" style={{ width: '89%' }} />
+                        </div>
+                        <span className="font-sans font-bold text-sm text-tw-jade-green shrink-0">89%</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Detected By</div>
+                      <div className="flex items-center gap-1.5">
+                        <i className="ri-robot-line text-tw-sapphire-blue text-sm" />
+                        <span className="font-sans font-semibold text-sm text-tw-onyx-black/75">Automated Delivery Agent</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Drift Type</div>
+                      <div className="flex items-center gap-1 flex-wrap">
+                        <span className="bg-tw-turmeric-yellow/10 text-tw-turmeric-yellow border border-tw-turmeric-yellow/20 px-1.5 py-0.5 rounded text-[10px] font-bold">Component Drift</span>
+                        <span className="text-tw-onyx-black/30 text-xs">›</span>
+                        <span className="bg-tw-onyx-black/5 text-tw-onyx-black/55 px-1.5 py-0.5 rounded text-[10px] font-semibold">Structure</span>
+                        <span className="text-tw-onyx-black/30 text-xs">›</span>
+                        <span className="bg-tw-onyx-black/5 text-tw-onyx-black/55 px-1.5 py-0.5 rounded text-[10px] font-semibold">Wrapper Bypass</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="px-5 py-4 flex items-center gap-3">
                   <button
                     onClick={() => setRemediatedComponent(true)}
                     disabled={remediatedComponent}
@@ -365,10 +444,14 @@ export function PathToProduction() {
                       ${remediatedComponent ? "bg-tw-mist-gray text-tw-onyx-black/35 cursor-not-allowed" : "bg-tw-jade-green hover:bg-[#52825e] text-white shadow-sm"}`}
                   >
                     <i className={remediatedComponent ? "ri-check-double-line" : "ri-check-line"} />
-                    {remediatedComponent ? "Remediated" : "Accept & Auto-Remediate Fix"}
+                    {remediatedComponent ? "Remediated" : "Accept Fix"}
+                  </button>
+                  <button className="font-sans font-semibold py-2 px-4 rounded-md border border-tw-onyx-black/15 text-tw-onyx-black/60 hover:bg-tw-mist-gray transition-all flex items-center gap-2 text-sm">
+                    <i className="ri-chat-1-line" />
+                    Add a Comment
                   </button>
                   {remediatedComponent && (
-                    <span className="text-tw-jade-green text-sm font-sans font-medium">
+                    <span className="text-tw-jade-green text-sm font-sans font-medium ml-1">
                       Component drift resolved. custom-wrapper replaced with Card.
                     </span>
                   )}
