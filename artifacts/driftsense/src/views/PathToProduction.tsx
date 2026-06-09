@@ -249,7 +249,13 @@ export function PathToProduction() {
                   <div className="px-5 py-4">
                     <div className="flex items-center justify-between mb-2">
                       <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40">Actual</div>
-                      <div className="inline-flex items-center gap-1 bg-tw-turmeric-yellow/10 text-tw-turmeric-yellow border border-tw-turmeric-yellow/20 px-1.5 py-0.5 rounded text-[10px] font-bold">PR #402</div>
+                      <div className="flex items-center gap-1">
+                        <span className="bg-tw-turmeric-yellow/10 text-tw-turmeric-yellow border border-tw-turmeric-yellow/20 px-1.5 py-0.5 rounded text-[10px] font-bold">PR #402</span>
+                        <span className="text-[11px] font-mono text-tw-onyx-black/50">checkout-component.tsx line 9</span>
+                        <button className="w-5 h-5 flex items-center justify-center rounded hover:bg-tw-mist-gray transition-colors" title="Open source">
+                          <i className="ri-external-link-line text-tw-onyx-black/35 text-xs" />
+                        </button>
+                      </div>
                     </div>
                     <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Value found</div>
                     <div className="flex items-center gap-2">
