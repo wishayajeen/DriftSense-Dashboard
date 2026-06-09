@@ -6,6 +6,7 @@ export function PathToProduction() {
   const [logs, setLogs] = useState<string[]>([]);
   const [remediated, setRemediated] = useState(false);
   const [remediatedComponent, setRemediatedComponent] = useState(false);
+  const [diffCollapsed, setDiffCollapsed] = useState(false);
 
   const processingLogs = [
     "[KNOWLEDGE FABRIC] Ingesting design system choices and token specs...",
@@ -130,42 +131,61 @@ export function PathToProduction() {
           <i className="ri-file-copy-line text-white/40 text-sm" />
           <span className="font-mono text-sm text-white/75">checkout-component.tsx</span>
           {analysisState === "complete" && (
-            <span className="ml-auto flex items-center gap-1.5 bg-tw-flamingo-pink/15 text-tw-flamingo-pink text-[11px] font-bold px-2 py-0.5 rounded-full border border-tw-flamingo-pink/25">
+            <span className="flex items-center gap-1.5 bg-tw-flamingo-pink/15 text-tw-flamingo-pink text-[11px] font-bold px-2 py-0.5 rounded-full border border-tw-flamingo-pink/25">
               <i className="ri-error-warning-line" />
               3 violations detected
             </span>
           )}
+          <button
+            onClick={() => setDiffCollapsed(c => !c)}
+            className="ml-auto flex items-center gap-1.5 text-white/40 hover:text-white/70 transition-colors text-xs font-sans"
+          >
+            <i className={`${diffCollapsed ? "ri-arrow-down-s-line" : "ri-arrow-up-s-line"} text-base`} />
+            {diffCollapsed ? "Expand" : "Collapse"}
+          </button>
         </div>
 
-        <div className="p-4 font-mono text-sm text-[#cdd6f4] leading-relaxed overflow-x-auto whitespace-pre">
-          <div className="table w-full">
-            {diffLines.map((line, i) => (
-              <div key={i} className={`table-row ${
-                line.highlight === "danger"  ? "bg-[#311c22] border-l-2 border-tw-flamingo-pink" :
-                line.highlight === "warning" ? "bg-[#2a241b] border-l-2 border-tw-turmeric-yellow" :
-                line.highlight === "success" ? "bg-[#1b2b22] border-l-2 border-tw-jade-green" :
-                "border-l-2 border-transparent"
-              }`}>
-                <div className="table-cell px-4 py-0.5 text-white/25 text-right w-10 select-none border-r border-white/8">
-                  {line.no}
-                </div>
-                <div className="table-cell px-4 py-0.5 pl-5">
-                  {line.highlight === "danger"  && <span className="text-tw-flamingo-pink select-none">- </span>}
-                  {line.highlight === "success" && <span className="text-tw-jade-green select-none">+ </span>}
-                  <span className={
-                    line.highlight === "danger"  ? "text-tw-flamingo-pink" :
-                    line.highlight === "success" ? "text-tw-jade-green" :
-                    line.highlight === "warning" ? "text-tw-turmeric-yellow" : ""
-                  }>{line.code}</span>
-                  {line.highlight === "danger" && !remediated && <span className="text-tw-flamingo-pink/50 ml-6 text-xs italic" />}
-                  {line.highlight === "warning" && line.no === "6" && <span className="text-tw-turmeric-yellow/50 ml-6 text-xs italic">← non-standard spacing value</span>}
-                  {line.highlight === "warning" && line.no === "11" && !remediatedComponent && <span className="text-tw-turmeric-yellow/50 ml-6 text-xs italic">← unapproved layout wrapper</span>}
-                  {line.highlight === "success" && line.no === "11" && remediatedComponent && <span className="text-tw-jade-green/50 ml-6 text-xs italic">← replaced with approved Card</span>}
+        <AnimatePresence initial={false}>
+          {!diffCollapsed && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
+              <div className="p-4 font-mono text-sm text-[#cdd6f4] leading-relaxed overflow-x-auto whitespace-pre">
+                <div className="table w-full">
+                  {diffLines.map((line, i) => (
+                    <div key={i} className={`table-row ${
+                      line.highlight === "danger"  ? "bg-[#311c22] border-l-2 border-tw-flamingo-pink" :
+                      line.highlight === "warning" ? "bg-[#2a241b] border-l-2 border-tw-turmeric-yellow" :
+                      line.highlight === "success" ? "bg-[#1b2b22] border-l-2 border-tw-jade-green" :
+                      "border-l-2 border-transparent"
+                    }`}>
+                      <div className="table-cell px-4 py-0.5 text-white/25 text-right w-10 select-none border-r border-white/8">
+                        {line.no}
+                      </div>
+                      <div className="table-cell px-4 py-0.5 pl-5">
+                        {line.highlight === "danger"  && <span className="text-tw-flamingo-pink select-none">- </span>}
+                        {line.highlight === "success" && <span className="text-tw-jade-green select-none">+ </span>}
+                        <span className={
+                          line.highlight === "danger"  ? "text-tw-flamingo-pink" :
+                          line.highlight === "success" ? "text-tw-jade-green" :
+                          line.highlight === "warning" ? "text-tw-turmeric-yellow" : ""
+                        }>{line.code}</span>
+                        {line.highlight === "danger" && !remediated && <span className="text-tw-flamingo-pink/50 ml-6 text-xs italic" />}
+                        {line.highlight === "warning" && line.no === "6" && <span className="text-tw-turmeric-yellow/50 ml-6 text-xs italic">← non-standard spacing value</span>}
+                        {line.highlight === "warning" && line.no === "11" && !remediatedComponent && <span className="text-tw-turmeric-yellow/50 ml-6 text-xs italic">← unapproved layout wrapper</span>}
+                        {line.highlight === "success" && line.no === "11" && remediatedComponent && <span className="text-tw-jade-green/50 ml-6 text-xs italic">← replaced with approved Card</span>}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* PROCESSING TERMINAL */}
