@@ -104,7 +104,6 @@ export function SystemObservability() {
             {[
               { label: "Token Drift", pct: 45, color: "bg-tw-flamingo-pink", count: 65, cross: "Design-to-Code" },
               { label: "Component Drift", pct: 30, color: "bg-tw-turmeric-yellow", count: 42, cross: "Token-to-Code" },
-              { label: "Documentation Drift", pct: 25, color: "bg-tw-sapphire-blue", count: 18, cross: "Docs-to-Code" },
             ].map((item, i) => (
               <div key={i}>
                 <div className="flex items-center justify-between mb-1.5">
