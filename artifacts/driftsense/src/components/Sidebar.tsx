@@ -64,7 +64,7 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
             </span>
           </div>
           <span className={`text-[11px] ml-8 mt-0.5 ${activeTab === "gate" ? "text-tw-wave-blue/55" : "text-white/40 group-hover:text-white/60"}`}>
-            PR #402 Guardrail
+            PR Guardrail
           </span>
         </button>
       </nav>
