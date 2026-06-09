@@ -322,8 +322,8 @@ export function PathToProduction() {
                     {remediated ? "Remediated" : "Accept Fix"}
                   </button>
                   <button className="font-sans font-semibold py-2 px-4 rounded-md border border-tw-onyx-black/15 text-tw-onyx-black/60 hover:bg-tw-mist-gray transition-all flex items-center gap-2 text-sm">
-                    <i className="ri-eye-line" />
-                    View Evidence
+                    <i className="ri-chat-1-line" />
+                    Add a Comment
                   </button>
                   {remediated && (
                     <span className="text-tw-jade-green text-sm font-sans font-medium ml-1">
