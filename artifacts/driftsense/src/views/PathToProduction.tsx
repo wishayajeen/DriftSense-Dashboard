@@ -85,6 +85,22 @@ export function PathToProduction() {
             <p className="font-sans text-sm text-tw-onyx-black/50 mt-0.5">
               Triggered by <span className="font-mono text-tw-onyx-black/70 bg-tw-mist-gray px-1.5 py-0.5 rounded text-xs">Automated Delivery Agent</span>
             </p>
+            <div className="flex items-center gap-1.5 mt-2 flex-wrap">
+              <span className="text-xs font-sans text-tw-onyx-black/40">Sources:</span>
+              <i className="ri-palette-line text-tw-amethyst-purple text-xs" />
+              <span className="text-xs font-sans font-semibold text-tw-onyx-black/70">Master Design System</span>
+              <span className="bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide">v.1.2</span>
+              <button className="w-5 h-5 flex items-center justify-center rounded hover:bg-tw-mist-gray transition-colors" title="Open design system">
+                <i className="ri-external-link-line text-tw-onyx-black/35 text-xs" />
+              </button>
+              <span className="text-xs font-sans text-tw-onyx-black/35 mx-0.5">↔</span>
+              <i className="ri-global-line text-tw-sapphire-blue text-xs" />
+              <span className="text-xs font-sans font-semibold text-tw-onyx-black/70">TW Website</span>
+              <span className="bg-tw-jade-green/10 text-tw-jade-green border border-tw-jade-green/25 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide">PROD</span>
+              <button className="w-5 h-5 flex items-center justify-center rounded hover:bg-tw-mist-gray transition-colors" title="Open website">
+                <i className="ri-external-link-line text-tw-onyx-black/35 text-xs" />
+              </button>
+            </div>
           </div>
         </div>
         <div className="flex flex-col items-end gap-2">
