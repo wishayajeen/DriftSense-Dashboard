@@ -232,18 +232,30 @@ export function PathToProduction() {
                 {/* Expected vs Actual */}
                 <div className="grid grid-cols-2 divide-x divide-tw-onyx-black/8 border-b border-tw-onyx-black/6">
                   <div className="px-5 py-4">
-                    <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Expected</div>
-                    <div className="text-[11px] font-sans text-tw-onyx-black/50 mb-1">Source</div>
-                    <div className="inline-flex items-center gap-1 bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold mb-3">DS v1.2</div>
-                    <div className="font-mono text-sm text-tw-onyx-black leading-tight">
-                      semantic.<br />primary.<br />default
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40">Expected</div>
+                      <div className="flex items-center gap-1.5">
+                        <i className="ri-palette-line text-tw-amethyst-purple text-xs" />
+                        <span className="text-[11px] font-sans font-semibold text-tw-onyx-black/70">Master Design System</span>
+                        <span className="bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold">v1.2</span>
+                        <button className="w-5 h-5 flex items-center justify-center rounded hover:bg-tw-mist-gray transition-colors" title="Open source">
+                          <i className="ri-external-link-line text-tw-onyx-black/35 text-xs" />
+                        </button>
+                      </div>
                     </div>
+                    <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Token name</div>
+                    <div className="font-mono text-sm text-tw-onyx-black">semantic.primary.default</div>
                   </div>
                   <div className="px-5 py-4">
-                    <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Actual</div>
-                    <div className="text-[11px] font-sans text-tw-onyx-black/50 mb-1">Source</div>
-                    <div className="inline-flex items-center gap-1 bg-tw-turmeric-yellow/10 text-tw-turmeric-yellow border border-tw-turmeric-yellow/20 px-1.5 py-0.5 rounded text-[10px] font-bold mb-3">PR #402</div>
-                    <div className="font-mono text-sm text-tw-flamingo-pink font-bold">#4285F4</div>
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40">Actual</div>
+                      <div className="inline-flex items-center gap-1 bg-tw-turmeric-yellow/10 text-tw-turmeric-yellow border border-tw-turmeric-yellow/20 px-1.5 py-0.5 rounded text-[10px] font-bold">PR #402</div>
+                    </div>
+                    <div className="text-[11px] font-sans text-tw-onyx-black/45 mb-1">Value found</div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 rounded shrink-0 border border-white/20 shadow-sm" style={{ backgroundColor: '#4285F4' }} />
+                      <span className="font-mono text-sm text-tw-flamingo-pink font-bold">#4285F4</span>
+                    </div>
                   </div>
                 </div>
 
