@@ -67,27 +67,37 @@ export function SystemObservability() {
 
         {/* Card 4 */}
         <div className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 hover:shadow-md transition-shadow">
-          <div className="flex items-start justify-between mb-3">
-            <h3 className="font-sans font-semibold text-xs text-tw-onyx-black/60 leading-snug pr-2 uppercase tracking-wide">Source Alignment Coverage</h3>
-            <div className="p-2 rounded-lg bg-tw-amethyst-purple/10 shrink-0">
-              <i className="ri-links-line text-tw-amethyst-purple text-lg" />
+          <div className="flex items-start justify-between mb-4">
+            <h3 className="font-sans font-semibold text-xs text-tw-onyx-black/60 leading-snug pr-2 uppercase tracking-wide">System Sources</h3>
+            <div className="p-2 rounded-lg bg-tw-sapphire-blue/10 shrink-0">
+              <i className="ri-database-2-line text-tw-sapphire-blue text-lg" />
             </div>
           </div>
-          <div className="mt-1 space-y-2">
-            {[
-              { label: "Design ↔ Tokens", pct: 95, color: "bg-tw-jade-green" },
-              { label: "Tokens ↔ Code", pct: 78, color: "bg-tw-sapphire-blue" },
-            ].map((item, i) => (
-              <div key={i}>
-                <div className="flex justify-between text-[11px] font-sans mb-0.5">
-                  <span className="text-tw-onyx-black/60">{item.label}</span>
-                  <span className="font-semibold text-tw-onyx-black">{item.pct}%</span>
-                </div>
-                <div className="h-1.5 w-full bg-tw-mist-gray rounded-full overflow-hidden">
-                  <div style={{ width: `${item.pct}%` }} className={`h-full ${item.color} rounded-full`} />
-                </div>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <i className="ri-palette-line text-tw-amethyst-purple text-sm shrink-0" />
+                <span className="font-sans font-semibold text-sm text-tw-onyx-black truncate">Master Design System</span>
               </div>
-            ))}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide">v.1.2</span>
+                <button className="w-6 h-6 flex items-center justify-center rounded hover:bg-tw-mist-gray transition-colors" title="Open source">
+                  <i className="ri-external-link-line text-tw-onyx-black/40 text-xs" />
+                </button>
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <i className="ri-global-line text-tw-sapphire-blue text-sm shrink-0" />
+                <span className="font-sans font-semibold text-sm text-tw-onyx-black truncate">TW Website</span>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="bg-tw-jade-green/10 text-tw-jade-green border border-tw-jade-green/25 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide">PROD</span>
+                <button className="w-6 h-6 flex items-center justify-center rounded hover:bg-tw-mist-gray transition-colors" title="Open website">
+                  <i className="ri-external-link-line text-tw-onyx-black/40 text-xs" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
