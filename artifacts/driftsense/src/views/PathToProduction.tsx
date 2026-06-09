@@ -356,9 +356,9 @@ export function PathToProduction() {
                     <div className="flex items-center justify-between mb-2">
                       <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40">Expected</div>
                       <div className="flex items-center gap-1.5">
-                        <i className="ri-layout-grid-line text-tw-amethyst-purple text-xs" />
-                        <span className="text-[11px] font-sans font-semibold text-tw-onyx-black/70">DS Component Library</span>
-                        <span className="bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold">v2.1</span>
+                        <i className="ri-palette-line text-tw-amethyst-purple text-xs" />
+                        <span className="text-[11px] font-sans font-semibold text-tw-onyx-black/70">Master Design System</span>
+                        <span className="bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold">v1.2</span>
                         <button className="w-5 h-5 flex items-center justify-center rounded hover:bg-tw-mist-gray transition-colors" title="Open source">
                           <i className="ri-external-link-line text-tw-onyx-black/35 text-xs" />
                         </button>
