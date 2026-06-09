@@ -2,10 +2,20 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function PathToProduction() {
+  const [view, setView] = useState<"list" | "detail">("list");
   const [analysisState, setAnalysisState] = useState<"idle" | "processing" | "complete">("idle");
   const [logs, setLogs] = useState<string[]>([]);
   const [remediated, setRemediated] = useState(false);
   const [remediatedComponent, setRemediatedComponent] = useState(false);
+
+  const handleBack = () => {
+    setView("list");
+    setAnalysisState("idle");
+    setLogs([]);
+    setRemediated(false);
+    setRemediatedComponent(false);
+  };
+
   const processingLogs = [
     "[KNOWLEDGE FABRIC] Ingesting design system choices and token specs...",
     "[SCANNING] Running multi-agent validation engine for Token, Component, and Doc Drift...",
@@ -26,6 +36,11 @@ export function PathToProduction() {
     }, 750 * processingLogs.length + 500);
   };
 
+  const handleOpenPR = () => {
+    setView("detail");
+    handleTriggerAnalysis();
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -34,13 +49,81 @@ export function PathToProduction() {
       transition={{ duration: 0.3 }}
       className="max-w-6xl mx-auto space-y-6 pb-12"
     >
-      {/* PAGE HEADER */}
-      <div className="flex items-center">
-        <button className="flex items-center gap-1.5 text-tw-onyx-black/50 hover:text-tw-wave-blue transition-colors font-sans text-sm font-semibold">
-          <i className="ri-arrow-left-line text-base" />
-          Back
-        </button>
-      </div>
+      <AnimatePresence mode="wait">
+        {view === "list" ? (
+          <motion.div
+            key="list"
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -16 }}
+            transition={{ duration: 0.2 }}
+            className="space-y-6"
+          >
+            {/* List header */}
+            <div>
+              <h1 className="font-serif font-bold text-2xl text-tw-wave-blue leading-tight">Spec-to-Code Pipeline Gate</h1>
+              <p className="font-sans text-sm text-tw-onyx-black/45 mt-0.5">PR Guardrail — AI/works™ Control Plane</p>
+            </div>
+
+            {/* Filters row */}
+            <div className="flex items-center gap-3">
+              <span className="bg-tw-onyx-black/6 text-tw-onyx-black/50 border border-tw-onyx-black/10 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                <i className="ri-file-list-3-line" />
+                1 result
+              </span>
+              <span className="text-tw-onyx-black/25 text-xs">•</span>
+              <span className="text-xs font-sans text-tw-onyx-black/40">Showing open PRs with drift violations</span>
+            </div>
+
+            {/* PR list item */}
+            <div
+              onClick={handleOpenPR}
+              className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 flex items-center justify-between cursor-pointer hover:shadow-md hover:border-tw-sapphire-blue/30 transition-all group"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-tw-sapphire-blue/10 flex items-center justify-center shrink-0">
+                  <i className="ri-git-pull-request-line text-tw-sapphire-blue text-xl" />
+                </div>
+                <div>
+                  <h2 className="font-sans font-bold text-base text-tw-onyx-black leading-tight mb-1">
+                    System Drifts Founded <span className="text-tw-onyx-black/40 font-normal">/ PR #402</span>
+                  </h2>
+                  <div className="flex items-center gap-2">
+                    <span className="bg-tw-jade-green/15 text-tw-jade-green border border-tw-jade-green/30 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">OPEN</span>
+                    <span className="font-sans text-sm text-tw-onyx-black/50">PR created by <span className="font-semibold text-tw-onyx-black/70">Jeen</span></span>
+                    <span className="text-tw-onyx-black/25 text-xs">•</span>
+                    <span className="font-sans text-xs text-tw-onyx-black/40">checkout-component.tsx</span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5">
+                  <i className="ri-error-warning-line" />
+                  3 violations
+                </span>
+                <i className="ri-arrow-right-s-line text-tw-onyx-black/25 text-lg group-hover:text-tw-sapphire-blue transition-colors" />
+              </div>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="detail"
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 16 }}
+            transition={{ duration: 0.2 }}
+            className="space-y-6"
+          >
+            {/* Back button */}
+            <div className="flex items-center">
+              <button
+                onClick={handleBack}
+                className="flex items-center gap-1.5 text-tw-onyx-black/50 hover:text-tw-wave-blue transition-colors font-sans text-sm font-semibold"
+              >
+                <i className="ri-arrow-left-line text-base" />
+                Back
+              </button>
+            </div>
 
       {/* CONTEXT HEADER — click to trigger analysis */}
       <div
@@ -384,6 +467,10 @@ export function PathToProduction() {
                 </div>
               </div>
             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
           </motion.div>
         )}
       </AnimatePresence>
