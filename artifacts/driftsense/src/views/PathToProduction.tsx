@@ -41,9 +41,9 @@ export function PathToProduction() {
           <p className="font-sans text-sm text-tw-onyx-black/45 mt-0.5">Spec-to-Code Pipeline Gate — AI/works™ Control Plane</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1.5 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
-            <i className="ri-error-warning-line" />
-            1 incident
+          <span className="bg-tw-onyx-black/6 text-tw-onyx-black/50 border border-tw-onyx-black/10 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide flex items-center gap-1.5">
+            <i className="ri-file-list-3-line" />
+            1 result
           </span>
         </div>
       </div>
