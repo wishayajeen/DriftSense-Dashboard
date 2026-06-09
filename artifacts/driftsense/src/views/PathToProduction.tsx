@@ -80,7 +80,7 @@ export function PathToProduction() {
             <i className="ri-git-pull-request-line text-tw-sapphire-blue text-xl" />
           </div>
           <div>
-            <h2 className="font-sans font-bold text-xl text-tw-onyx-black leading-tight">
+            <h2 className="font-sans font-bold text-xl text-tw-onyx-black leading-tight mb-1.5">
               System Drifts Founded <span className="text-tw-onyx-black/40 font-normal">/ PR #402</span>
             </h2>
             <div className="flex items-center gap-2 mt-0.5">
