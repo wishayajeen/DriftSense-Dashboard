@@ -106,8 +106,9 @@ export function PathToProduction() {
           </div>
         </div>
         <div className="flex flex-col items-end gap-2">
-          <span className="bg-tw-turmeric-yellow/10 text-tw-turmeric-yellow border border-tw-turmeric-yellow/20 px-3 py-1 rounded-full text-xs font-bold tracking-wide">
-            2 Files Changed
+          <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
+            <i className="ri-error-warning-line" />
+            3 violations detected
           </span>
           <span className="text-xs font-sans text-tw-onyx-black/40">checkout-component.tsx</span>
         </div>
