@@ -219,22 +219,73 @@ export function PathToProduction() {
 
             <div className="p-5 space-y-5">
               {/* FINDING 1 — Token Drift */}
-              <div className="rounded-lg p-5 border border-tw-onyx-black/6 bg-tw-mist-gray/15">
-                <div className="flex items-start justify-between mb-2">
+              <div className="rounded-lg border border-tw-onyx-black/8 bg-tw-mist-gray/15 overflow-hidden">
+                {/* Header */}
+                <div className="flex items-center justify-between px-5 py-4 border-b border-tw-onyx-black/6">
                   <div className="flex items-center gap-2">
                     <i className="ri-coin-line text-tw-flamingo-pink text-lg" />
                     <h4 className="font-sans font-semibold text-tw-onyx-black">Token Drift: Primitive Color Value Detected</h4>
                   </div>
-                  <span className="bg-tw-flamingo-pink text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide shrink-0 ml-3">HIGH SEVERITY</span>
+                  <span className="bg-tw-flamingo-pink text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide shrink-0 ml-3">HIGH</span>
                 </div>
-                <p className="font-sans text-sm text-tw-onyx-black/65 mb-4 leading-relaxed">
-                  Primitive color <code className="bg-tw-mist-gray px-1 rounded font-mono text-xs">#4285F4</code> is used directly on line 9 of checkout-component.tsx instead of a design token configuration. This violates the AI/works Token Specification — all color values must reference approved semantic tokens.
-                </p>
-                <div className="bg-[#1e1e2e] rounded-md p-3 font-mono text-sm text-[#cdd6f4] mb-4">
-                  <div><span className="text-tw-flamingo-pink/70">-</span> <span className="text-tw-flamingo-pink">{"color: '#4285F4'; // Error: Primitive value used directly"}</span></div>
-                  <div className="mt-1"><span className="text-tw-jade-green/70">+</span> <span className="text-tw-jade-green">{"color: var(--color-semantic-primary-default);"}</span></div>
+
+                {/* Expected vs Actual */}
+                <div className="grid grid-cols-2 divide-x divide-tw-onyx-black/8 border-b border-tw-onyx-black/6">
+                  <div className="px-5 py-4">
+                    <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Expected</div>
+                    <div className="text-[11px] font-sans text-tw-onyx-black/50 mb-1">Source</div>
+                    <div className="inline-flex items-center gap-1 bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold mb-3">DS v1.2</div>
+                    <div className="font-mono text-sm text-tw-onyx-black leading-tight">
+                      semantic.<br />primary.<br />default
+                    </div>
+                  </div>
+                  <div className="px-5 py-4">
+                    <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Actual</div>
+                    <div className="text-[11px] font-sans text-tw-onyx-black/50 mb-1">Source</div>
+                    <div className="inline-flex items-center gap-1 bg-tw-turmeric-yellow/10 text-tw-turmeric-yellow border border-tw-turmeric-yellow/20 px-1.5 py-0.5 rounded text-[10px] font-bold mb-3">PR #402</div>
+                    <div className="font-mono text-sm text-tw-flamingo-pink font-bold">#4285F4</div>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
+
+                {/* Impact */}
+                <div className="px-5 py-4 border-b border-tw-onyx-black/6">
+                  <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-2">Impact</div>
+                  <p className="font-sans text-sm text-tw-onyx-black/65 leading-relaxed">
+                    This implementation bypasses the approved semantic token layer and violates AI/works Token Standards.
+                  </p>
+                </div>
+
+                {/* Recommended Remediation */}
+                <div className="px-5 py-4 border-b border-tw-onyx-black/6">
+                  <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Recommended Remediation</div>
+                  <div className="bg-[#1e1e2e] rounded-md p-3 font-mono text-sm text-[#cdd6f4]">
+                    <div><span className="text-tw-flamingo-pink/70 select-none">- </span><span className="text-tw-flamingo-pink">{"color: '#4285F4';"}</span></div>
+                    <div className="mt-1"><span className="text-tw-jade-green/70 select-none">+ </span><span className="text-tw-jade-green">{"color: var(--color-semantic-primary-default);"}</span></div>
+                  </div>
+                </div>
+
+                {/* Sources */}
+                <div className="px-5 py-4 border-b border-tw-onyx-black/6">
+                  <div className="text-[10px] font-sans font-bold uppercase tracking-widest text-tw-onyx-black/40 mb-3">Sources</div>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 text-sm font-sans text-tw-onyx-black/70">
+                      <i className="ri-book-2-line text-tw-amethyst-purple text-base" />
+                      <span>Master Design System</span>
+                      <span className="bg-tw-amethyst-purple/10 text-tw-amethyst-purple border border-tw-amethyst-purple/20 px-1.5 py-0.5 rounded text-[10px] font-bold">v1.2</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm font-sans text-tw-onyx-black/70">
+                      <i className="ri-file-text-line text-tw-sapphire-blue text-base" />
+                      <span>Token Specification</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm font-sans text-tw-onyx-black/70">
+                      <i className="ri-code-s-slash-line text-tw-turmeric-yellow text-base" />
+                      <span>PR #402</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="px-5 py-4 flex items-center gap-3">
                   <button
                     onClick={() => setRemediated(true)}
                     disabled={remediated}
@@ -243,10 +294,14 @@ export function PathToProduction() {
                       ${remediated ? "bg-tw-mist-gray text-tw-onyx-black/35 cursor-not-allowed" : "bg-tw-jade-green hover:bg-[#52825e] text-white shadow-sm"}`}
                   >
                     <i className={remediated ? "ri-check-double-line" : "ri-check-line"} />
-                    {remediated ? "Remediated" : "Accept & Auto-Remediate Fix"}
+                    {remediated ? "Remediated" : "Accept Fix"}
+                  </button>
+                  <button className="font-sans font-semibold py-2 px-4 rounded-md border border-tw-onyx-black/15 text-tw-onyx-black/60 hover:bg-tw-mist-gray transition-all flex items-center gap-2 text-sm">
+                    <i className="ri-eye-line" />
+                    View Evidence
                   </button>
                   {remediated && (
-                    <span className="text-tw-jade-green text-sm font-sans font-medium">
+                    <span className="text-tw-jade-green text-sm font-sans font-medium ml-1">
                       Token drift resolved. 1 fix applied.
                     </span>
                   )}
