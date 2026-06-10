@@ -369,14 +369,14 @@ export function PathToProduction() {
                       <div className="bg-[#1e1e2e] font-mono text-xs text-[#cdd6f4]">
                         {(remediated ? ([
                           { ln: 6, code: "return (", cls: "text-[#cdd6f4]", bg: "" },
-                          { ln: 7, code: '  <div className="custom-wrapper p-4 rounded-md border">', cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 7, code: '  <div className="custom-wrapper p-4 rounded-md border">', cls: "text-tw-turmeric-yellow", bg: "bg-tw-turmeric-yellow/15" },
                           { ln: 8, code: '    <h3 className="text-lg font-semibold mb-2">{item.title}</h3>', cls: "text-[#cdd6f4]", bg: "" },
                           { ln: 9, code: "    <button className=\"btn-primary\" style={{ color: 'var(--color-semantic-primary-default)' }}>Pay Now</button>", cls: "text-tw-jade-green", bg: "bg-tw-jade-green/15" },
                           { ln: 10, code: "  </div>", cls: "text-[#cdd6f4]", bg: "" },
                           { ln: 11, code: ")", cls: "text-[#cdd6f4]", bg: "" },
                         ]) : ([
                           { ln: 6, code: "return (", cls: "text-[#cdd6f4]", bg: "" },
-                          { ln: 7, code: '  <div className="custom-wrapper p-4 rounded-md border">', cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 7, code: '  <div className="custom-wrapper p-4 rounded-md border">', cls: "text-tw-turmeric-yellow", bg: "bg-tw-turmeric-yellow/15" },
                           { ln: 8, code: '    <h3 className="text-lg font-semibold mb-2">{item.title}</h3>', cls: "text-[#cdd6f4]", bg: "" },
                           { ln: 9, code: "    <button className=\"btn-primary\" style={{ color: '#4285F4' }}>Pay Now</button>", cls: "text-tw-flamingo-pink", bg: "bg-tw-flamingo-pink/15" },
                           { ln: 10, code: "  </div>", cls: "text-[#cdd6f4]", bg: "" },
