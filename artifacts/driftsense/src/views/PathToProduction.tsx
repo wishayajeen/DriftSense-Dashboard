@@ -93,7 +93,7 @@ export function PathToProduction() {
                       <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">design-system</span>
                       <span className="bg-tw-sapphire-blue/10 text-tw-sapphire-blue border border-tw-sapphire-blue/20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">web</span>
                     </div>
-                    <span className="font-sans text-xs text-tw-onyx-black/50">PR #402 opened 2 hours ago by <span className="font-semibold text-tw-onyx-black/70">Jeen</span> • Review required</span>
+                    <span className="font-sans text-xs text-tw-onyx-black/50">PR #402 opened just now by <span className="font-semibold text-tw-onyx-black/70">Jeen</span> • Review required</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
