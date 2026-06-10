@@ -515,7 +515,7 @@ export function PathToProduction() {
                     <div className="w-6 h-6 rounded-full bg-tw-amethyst-purple/15 flex items-center justify-center">
                       <i className="ri-user-line text-tw-amethyst-purple text-xs" />
                     </div>
-                    <span className="font-sans text-sm text-tw-onyx-black/65">Shunta</span>
+                    <span className="font-sans text-sm text-tw-onyx-black/65">Shunfa</span>
                   </div>
                 </div>
                 {/* Assignees */}
