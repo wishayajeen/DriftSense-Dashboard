@@ -66,9 +66,12 @@ export function PathToProduction() {
             </div>
 
             {/* Filters row */}
-            <div className="flex items-center gap-3">
-              <span className="bg-tw-onyx-black/6 text-tw-onyx-black/50 border border-tw-onyx-black/10 px-3 py-1.5 rounded-full text-xs font-semibold">
+            <div className="flex items-center gap-2">
+              <span className="bg-tw-onyx-black text-white px-3 py-1.5 rounded-full text-xs font-semibold">
                 16 Open
+              </span>
+              <span className="bg-tw-onyx-black/6 text-tw-onyx-black/50 border border-tw-onyx-black/10 px-3 py-1.5 rounded-full text-xs font-semibold">
+                199 Resolved
               </span>
             </div>
 
