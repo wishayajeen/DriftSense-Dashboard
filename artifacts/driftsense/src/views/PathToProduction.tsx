@@ -67,12 +67,9 @@ export function PathToProduction() {
 
             {/* Filters row */}
             <div className="flex items-center gap-3">
-              <span className="bg-tw-onyx-black/6 text-tw-onyx-black/50 border border-tw-onyx-black/10 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
-                <i className="ri-file-list-3-line" />
-                1 result
+              <span className="bg-tw-onyx-black/6 text-tw-onyx-black/50 border border-tw-onyx-black/10 px-3 py-1.5 rounded-full text-xs font-semibold">
+                16 Open
               </span>
-              <span className="text-tw-onyx-black/25 text-xs">•</span>
-              <span className="text-xs font-sans text-tw-onyx-black/40">Showing open PRs with drift violations</span>
             </div>
 
             {/* PR list item */}
