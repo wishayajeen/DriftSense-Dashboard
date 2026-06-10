@@ -71,7 +71,7 @@ export function PathToProduction() {
                 16 Open • 127 Drifts
               </span>
               <span className="bg-tw-onyx-black/6 text-tw-onyx-black/50 border border-tw-onyx-black/10 px-3 py-1.5 rounded-full text-xs font-semibold">
-                199 Resolved
+                199 Closed • 1977 Drifts Resolved
               </span>
             </div>
 
