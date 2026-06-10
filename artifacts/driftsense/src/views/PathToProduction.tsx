@@ -93,11 +93,8 @@ export function PathToProduction() {
                     <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">Design-Drift-Detected</span>
                     <span className="bg-tw-sapphire-blue/10 text-tw-sapphire-blue border border-tw-sapphire-blue/20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">web</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="bg-tw-jade-green/15 text-tw-jade-green border border-tw-jade-green/30 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">OPEN</span>
-                    <span className="font-sans text-sm text-tw-onyx-black/50">PR created by <span className="font-semibold text-tw-onyx-black/70">Jeen</span></span>
-                    <span className="text-tw-onyx-black/25 text-xs">•</span>
-                    <span className="font-sans text-xs text-tw-onyx-black/40">checkout-component.tsx</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-sans text-xs text-tw-onyx-black/50">PR #402 opened 2 hours ago by <span className="font-semibold text-tw-onyx-black/70">Jeen</span> • Review required</span>
                   </div>
                 </div>
               </div>
