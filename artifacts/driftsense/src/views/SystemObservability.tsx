@@ -19,6 +19,11 @@ export function SystemObservability() {
         </p>
       </header>
 
+      <div className="flex items-center gap-1.5 text-xs font-sans text-tw-onyx-black/45">
+        <i className="ri-refresh-line text-sm" />
+        <span>Last Update: Today • 7:09 AM</span>
+      </div>
+
       {/* ROW 1: EXECUTIVE HEALTH SUMMARY CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1 */}
