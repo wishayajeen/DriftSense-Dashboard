@@ -90,7 +90,7 @@ export function PathToProduction() {
                       System Drifts Founded
                     </h2>
                     <i className="ri-close-circle-fill text-tw-flamingo-pink text-base" />
-                    <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">Design-Drift-Detected</span>
+                    <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">design-system</span>
                     <span className="bg-tw-sapphire-blue/10 text-tw-sapphire-blue border border-tw-sapphire-blue/20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">web</span>
                   </div>
                   <div className="flex items-center gap-1.5">
