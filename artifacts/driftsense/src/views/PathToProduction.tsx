@@ -38,7 +38,7 @@ export function PathToProduction() {
 
   const handleOpenPR = () => {
     setView("detail");
-    handleTriggerAnalysis();
+    setAnalysisState("complete");
   };
 
   return (
@@ -123,12 +123,8 @@ export function PathToProduction() {
               </button>
             </div>
 
-      {/* CONTEXT HEADER — click to trigger analysis */}
-      <div
-        onClick={analysisState === "idle" ? handleTriggerAnalysis : undefined}
-        className={`bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 flex items-center justify-between transition-all
-          ${analysisState === "idle" ? "cursor-pointer hover:shadow-md hover:border-tw-sapphire-blue/30 group" : ""}`}
-      >
+      {/* CONTEXT HEADER */}
+      <div className="bg-white rounded-xl p-5 shadow-sm border border-tw-onyx-black/5 flex items-center justify-between transition-all">
         <div className="flex items-center gap-4">
           <div className="w-10 h-10 rounded-full bg-tw-sapphire-blue/10 flex items-center justify-center shrink-0">
             <i className="ri-git-pull-request-line text-tw-sapphire-blue text-xl" />
@@ -160,18 +156,10 @@ export function PathToProduction() {
           </div>
         </div>
         <div className="flex flex-col items-end gap-2">
-          {analysisState === "idle" ? (
-            <span className="bg-tw-sapphire-blue/10 text-tw-sapphire-blue border border-tw-sapphire-blue/20 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide flex items-center gap-1.5 group-hover:bg-tw-sapphire-blue group-hover:text-white transition-all">
-              <i className="ri-scan-line" />
-              Run Guardrail Scan
-            </span>
-          ) : (
-            <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
-              <i className="ri-error-warning-line" />
-              2 violations detected
-            </span>
-          )}
-          <span className="text-xs font-sans text-tw-onyx-black/40">checkout-component.tsx</span>
+          <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
+            <i className="ri-error-warning-line" />
+            2 violations detected
+          </span>
         </div>
       </div>
 
