@@ -97,10 +97,6 @@ export function PathToProduction() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5">
-                  <i className="ri-error-warning-line" />
-                  3 violations
-                </span>
                 <i className="ri-arrow-right-s-line text-tw-onyx-black/25 text-lg group-hover:text-tw-sapphire-blue transition-colors" />
               </div>
             </div>
