@@ -169,10 +169,17 @@ export function PathToProduction() {
                 Update checkout card styling <span className="text-tw-onyx-black/40 font-normal">#402</span>
               </h1>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="bg-tw-jade-green/15 text-tw-jade-green border border-tw-jade-green/30 px-2.5 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
-                  <i className="ri-git-pull-request-line text-xs" />
-                  Open
-                </span>
+                {remediated && remediatedComponent ? (
+                  <span className="bg-tw-onyx-black/8 text-tw-onyx-black/50 border border-tw-onyx-black/12 px-2.5 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
+                    <i className="ri-git-pull-request-line text-xs" />
+                    Resolved
+                  </span>
+                ) : (
+                  <span className="bg-tw-jade-green/15 text-tw-jade-green border border-tw-jade-green/30 px-2.5 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
+                    <i className="ri-git-pull-request-line text-xs" />
+                    Open
+                  </span>
+                )}
                 <span className="font-sans text-sm text-tw-onyx-black/55">
                   <span className="font-semibold text-tw-onyx-black/80">Jeen</span> wants to merge 2 commits into{" "}
                   <code className="bg-tw-mist-gray px-1.5 py-0.5 rounded text-xs font-mono text-tw-onyx-black/75">main</code>{" "}
@@ -243,64 +250,150 @@ export function PathToProduction() {
                   </div>
                 </div>
 
+                {/* Review/approval activity — shown when each suggestion is applied */}
+                {remediated && (
+                  <>
+                    <div className="flex items-center gap-3 px-1">
+                      <div className="w-8 h-8 rounded-full bg-tw-sapphire-blue/10 flex items-center justify-center shrink-0">
+                        <i className="ri-robot-line text-tw-sapphire-blue text-sm" />
+                      </div>
+                      <span className="font-sans text-sm text-tw-onyx-black/60">
+                        <span className="font-semibold text-tw-onyx-black/80">DriftSense</span> requested a review 3 hours ago
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between px-1">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-tw-jade-green/10 flex items-center justify-center shrink-0">
+                          <i className="ri-check-line text-tw-jade-green text-sm" />
+                        </div>
+                        <span className="font-sans text-sm text-tw-onyx-black/60">
+                          <span className="font-semibold text-tw-onyx-black/80">Shunfa</span> approved these changes 1 hour ago
+                        </span>
+                      </div>
+                      <button className="font-sans text-xs font-semibold text-tw-onyx-black/50 border border-tw-onyx-black/12 px-3 py-1.5 rounded-md hover:bg-tw-mist-gray transition-colors">
+                        View reviewed changes
+                      </button>
+                    </div>
+                  </>
+                )}
+                {remediatedComponent && (
+                  <>
+                    <div className="flex items-center gap-3 px-1">
+                      <div className="w-8 h-8 rounded-full bg-tw-sapphire-blue/10 flex items-center justify-center shrink-0">
+                        <i className="ri-robot-line text-tw-sapphire-blue text-sm" />
+                      </div>
+                      <span className="font-sans text-sm text-tw-onyx-black/60">
+                        <span className="font-semibold text-tw-onyx-black/80">DriftSense</span> requested a review 3 hours ago
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between px-1">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-tw-jade-green/10 flex items-center justify-center shrink-0">
+                          <i className="ri-check-line text-tw-jade-green text-sm" />
+                        </div>
+                        <span className="font-sans text-sm text-tw-onyx-black/60">
+                          <span className="font-semibold text-tw-onyx-black/80">Shunfa</span> approved these changes 1 hour ago
+                        </span>
+                      </div>
+                      <button className="font-sans text-xs font-semibold text-tw-onyx-black/50 border border-tw-onyx-black/12 px-3 py-1.5 rounded-md hover:bg-tw-mist-gray transition-colors">
+                        View reviewed changes
+                      </button>
+                    </div>
+                  </>
+                )}
+
                 {/* DriftSense Validation */}
                 <div className="bg-white rounded-xl border border-tw-onyx-black/8 overflow-hidden shadow-sm">
                   <div className="flex items-center justify-between px-4 py-3 border-b border-tw-onyx-black/6">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full bg-tw-flamingo-pink/10 flex items-center justify-center">
-                        <i className="ri-robot-line text-tw-flamingo-pink text-xs" />
+                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${remediated && remediatedComponent ? "bg-tw-jade-green/10" : "bg-tw-flamingo-pink/10"}`}>
+                        <i className={`ri-robot-line text-xs ${remediated && remediatedComponent ? "text-tw-jade-green" : "text-tw-flamingo-pink"}`} />
                       </div>
                       <span className="font-sans font-semibold text-sm text-tw-onyx-black">DriftSense Validation</span>
-                      <span className="bg-tw-flamingo-pink text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide">FAILED</span>
+                      {remediated && remediatedComponent ? (
+                        <span className="bg-tw-jade-green text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide">PASSED</span>
+                      ) : (
+                        <span className="bg-tw-flamingo-pink text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wide">FAILED</span>
+                      )}
                     </div>
-                    <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1 rounded-md text-xs font-bold">
-                      Merge blocked
-                    </span>
+                    {remediated && remediatedComponent ? (
+                      <span className="bg-tw-jade-green/10 text-tw-jade-green border border-tw-jade-green/25 px-3 py-1 rounded-md text-xs font-bold">
+                        Merge ready
+                      </span>
+                    ) : (
+                      <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-3 py-1 rounded-md text-xs font-bold">
+                        Merge blocked
+                      </span>
+                    )}
                   </div>
                   <div className="px-4 py-3 space-y-2">
                     <div className="flex items-center gap-2">
-                      <i className="ri-close-circle-fill text-tw-flamingo-pink text-base" />
-                      <span className="font-sans text-sm text-tw-onyx-black/75">Token Drift</span>
-                      <span className="font-sans text-xs text-tw-onyx-black/35">(High)</span>
+                      {remediated ? (
+                        <i className="ri-check-line text-tw-jade-green text-base" />
+                      ) : (
+                        <i className="ri-close-circle-fill text-tw-flamingo-pink text-base" />
+                      )}
+                      <span className="font-sans text-sm text-tw-onyx-black/75">
+                        {remediated ? "Token Drift Resolved" : "Token Drift"}
+                      </span>
+                      {!remediated && <span className="font-sans text-xs text-tw-onyx-black/35">(High)</span>}
                     </div>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <i className="ri-close-circle-fill text-tw-turmeric-yellow text-base" />
-                        <span className="font-sans text-sm text-tw-onyx-black/75">Component Drift</span>
-                        <span className="font-sans text-xs text-tw-onyx-black/35">(Medium)</span>
+                        {remediatedComponent ? (
+                          <i className="ri-check-line text-tw-jade-green text-base" />
+                        ) : (
+                          <i className="ri-close-circle-fill text-tw-turmeric-yellow text-base" />
+                        )}
+                        <span className="font-sans text-sm text-tw-onyx-black/75">
+                          {remediatedComponent ? "Component Drift Resolved" : "Component Drift"}
+                        </span>
+                        {!remediatedComponent && <span className="font-sans text-xs text-tw-onyx-black/35">(Medium)</span>}
                       </div>
                       <i className="ri-arrow-down-s-line text-tw-onyx-black/30 text-sm" />
                     </div>
                     <p className="font-sans text-xs text-tw-onyx-black/40 pt-1">
-                      Required status checks not satisfied. Merge blocked until all critical violations are resolved.
+                      {remediated && remediatedComponent
+                        ? "Pull request is ready to merge. Thread closed."
+                        : "Required status checks not satisfied. Merge blocked until all critical violations are resolved."}
                     </p>
                   </div>
-                  {/* Code viewer */}
-                  <div className="border-t border-tw-onyx-black/6">
-                    <div className="flex items-center gap-2 px-4 py-2 bg-tw-mist-gray/20 border-b border-tw-onyx-black/6">
-                      <i className="ri-arrow-down-s-line text-tw-onyx-black/35 text-xs" />
-                      <span className="font-mono text-xs text-tw-sapphire-blue font-semibold">checkout-component.tsx</span>
-                      <i className="ri-more-2-line text-tw-onyx-black/30 text-xs ml-auto" />
+                  {/* Code viewer — hidden when both resolved; line 9 shows fix when token resolved */}
+                  {!(remediated && remediatedComponent) && (
+                    <div className="border-t border-tw-onyx-black/6">
+                      <div className="flex items-center gap-2 px-4 py-2 bg-tw-mist-gray/20 border-b border-tw-onyx-black/6">
+                        <i className="ri-arrow-down-s-line text-tw-onyx-black/35 text-xs" />
+                        <span className="font-mono text-xs text-tw-sapphire-blue font-semibold">checkout-component.tsx</span>
+                        <i className="ri-more-2-line text-tw-onyx-black/30 text-xs ml-auto" />
+                      </div>
+                      <div className="bg-[#1e1e2e] font-mono text-xs text-[#cdd6f4]">
+                        {(remediated ? ([
+                          { ln: 6, code: "return (", cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 7, code: '  <div className="custom-wrapper p-4 rounded-md border">', cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 8, code: '    <h3 className="text-lg font-semibold mb-2">{item.title}</h3>', cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 9, code: "    <button className=\"btn-primary\" style={{ color: 'var(--color-semantic-primary-default)' }}>Pay Now</button>", cls: "text-tw-jade-green", bg: "bg-tw-jade-green/15" },
+                          { ln: 10, code: "  </div>", cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 11, code: ")", cls: "text-[#cdd6f4]", bg: "" },
+                        ]) : ([
+                          { ln: 6, code: "return (", cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 7, code: '  <div className="custom-wrapper p-4 rounded-md border">', cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 8, code: '    <h3 className="text-lg font-semibold mb-2">{item.title}</h3>', cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 9, code: "    <button className=\"btn-primary\" style={{ color: '#4285F4' }}>Pay Now</button>", cls: "text-tw-flamingo-pink", bg: "bg-tw-flamingo-pink/15" },
+                          { ln: 10, code: "  </div>", cls: "text-[#cdd6f4]", bg: "" },
+                          { ln: 11, code: ")", cls: "text-[#cdd6f4]", bg: "" },
+                        ])).map((line, i) => (
+                          <div key={i} className={`flex gap-3 px-3 py-0.5 ${line.bg}`}>
+                            <span className="text-white/20 select-none w-4 shrink-0 text-right">{line.ln}</span>
+                            <span className={line.cls}>{line.code}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <div className="bg-[#1e1e2e] font-mono text-xs text-[#cdd6f4]">
-                      {([
-                        { ln: 6, code: "return (", hi: false },
-                        { ln: 7, code: '  <div className="custom-wrapper p-4 rounded-md border">', hi: false },
-                        { ln: 8, code: '    <h3 className="text-lg font-semibold mb-2">{item.title}</h3>', hi: false },
-                        { ln: 9, code: "    <button className=\"btn-primary\" style={{ color: '#4285F4' }}>Pay Now</button>", hi: true },
-                        { ln: 10, code: "  </div>", hi: false },
-                        { ln: 11, code: ")", hi: false },
-                      ] as { ln: number; code: string; hi: boolean }[]).map((line, i) => (
-                        <div key={i} className={`flex gap-3 px-3 py-0.5 ${line.hi ? "bg-tw-flamingo-pink/15" : ""}`}>
-                          <span className="text-white/20 select-none w-4 shrink-0 text-right">{line.ln}</span>
-                          <span className={line.hi ? "text-tw-flamingo-pink" : "text-[#cdd6f4]"}>{line.code}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  )}
                 </div>
 
-                {/* Token Drift AI comment */}
+                {/* Token Drift AI comment — hidden once suggestion is applied */}
+                {!remediated && (
                 <div className="bg-white rounded-xl border border-tw-onyx-black/8 overflow-hidden shadow-sm">
                   <div className="flex items-center justify-between px-4 py-3 bg-tw-mist-gray/30 border-b border-tw-onyx-black/6">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -399,8 +492,10 @@ export function PathToProduction() {
                     </div>
                   </div>
                 </div>
+                )}
 
-                {/* Component Drift AI comment */}
+                {/* Component Drift AI comment — hidden once suggestion is applied */}
+                {!remediatedComponent && (
                 <div className="bg-white rounded-xl border border-tw-onyx-black/8 overflow-hidden shadow-sm">
                   <div className="flex items-center justify-between px-4 py-3 bg-tw-mist-gray/30 border-b border-tw-onyx-black/6">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -500,6 +595,7 @@ export function PathToProduction() {
                     </div>
                   </div>
                 </div>
+                )}
 
               </div>
 
