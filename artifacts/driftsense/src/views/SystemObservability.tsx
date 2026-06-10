@@ -139,7 +139,7 @@ export function SystemObservability() {
             ))}
           </div>
 
-          <div className="mt-5 pt-4 border-t border-tw-onyx-black/5 grid grid-cols-3 gap-2 text-center">
+          <div className="mt-5 pt-4 border-t border-tw-onyx-black/5 grid grid-cols-2 gap-2 text-center">
             <div>
               <div className="font-sans font-bold text-lg text-tw-flamingo-pink">65</div>
               <div className="text-[10px] text-tw-onyx-black/50 font-sans">Design-to-Code</div>
@@ -147,10 +147,6 @@ export function SystemObservability() {
             <div>
               <div className="font-sans font-bold text-lg text-tw-turmeric-yellow">42</div>
               <div className="text-[10px] text-tw-onyx-black/50 font-sans">Token-to-Code</div>
-            </div>
-            <div>
-              <div className="font-sans font-bold text-lg text-tw-sapphire-blue">18</div>
-              <div className="text-[10px] text-tw-onyx-black/50 font-sans">Docs-to-Code</div>
             </div>
           </div>
         </div>
