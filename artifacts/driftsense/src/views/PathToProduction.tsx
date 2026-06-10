@@ -175,31 +175,6 @@ export function PathToProduction() {
         </div>
       </div>
 
-      {/* PROCESSING TERMINAL */}
-      <AnimatePresence>
-        {analysisState === "processing" && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="bg-[#0d1117] rounded-xl p-5 border border-tw-amethyst-purple/30 shadow-lg overflow-hidden"
-          >
-            <div className="flex items-center gap-3 mb-4 text-tw-amethyst-purple font-mono font-bold">
-              <i className="ri-loader-4-line animate-spin text-xl" />
-              <span className="animate-pulse">Multi-Agent Drift Validation Engine — Running</span>
-            </div>
-            <div className="font-mono text-sm space-y-2 text-tw-amethyst-purple/80">
-              {logs.map((log, i) => (
-                <motion.div key={i} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }}>
-                  {log}
-                </motion.div>
-              ))}
-              <div className="animate-pulse inline-block w-2 h-4 bg-tw-amethyst-purple/70 mt-1" />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* REMEDIATION REPORT */}
       <AnimatePresence>
         {analysisState === "complete" && (
