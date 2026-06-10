@@ -85,9 +85,14 @@ export function PathToProduction() {
                   <i className="ri-git-pull-request-line text-tw-sapphire-blue text-xl" />
                 </div>
                 <div>
-                  <h2 className="font-sans font-bold text-base text-tw-onyx-black leading-tight mb-1">
-                    System Drifts Founded <span className="text-tw-onyx-black/40 font-normal">/ PR #402</span>
-                  </h2>
+                  <div className="flex items-center gap-2 flex-wrap mb-1">
+                    <h2 className="font-sans font-bold text-base text-tw-onyx-black leading-tight">
+                      System Drifts Founded
+                    </h2>
+                    <i className="ri-close-circle-fill text-tw-flamingo-pink text-base" />
+                    <span className="bg-tw-flamingo-pink/10 text-tw-flamingo-pink border border-tw-flamingo-pink/20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">Design-Drift-Detected</span>
+                    <span className="bg-tw-sapphire-blue/10 text-tw-sapphire-blue border border-tw-sapphire-blue/20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">web</span>
+                  </div>
                   <div className="flex items-center gap-2">
                     <span className="bg-tw-jade-green/15 text-tw-jade-green border border-tw-jade-green/30 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">OPEN</span>
                     <span className="font-sans text-sm text-tw-onyx-black/50">PR created by <span className="font-semibold text-tw-onyx-black/70">Jeen</span></span>
