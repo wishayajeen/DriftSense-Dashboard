@@ -267,7 +267,7 @@ export function PathToProduction() {
                           <i className="ri-check-line text-tw-jade-green text-sm" />
                         </div>
                         <span className="font-sans text-sm text-tw-onyx-black/60">
-                          <span className="font-semibold text-tw-onyx-black/80">Shunfa</span> approved these changes 1 hour ago
+                          <span className="font-semibold text-tw-onyx-black/80">Shunfa</span> approved these suggestions 1 hour ago
                         </span>
                       </div>
                       <button className="font-sans text-xs font-semibold text-tw-onyx-black/50 border border-tw-onyx-black/12 px-3 py-1.5 rounded-md hover:bg-tw-mist-gray transition-colors">
@@ -292,7 +292,7 @@ export function PathToProduction() {
                           <i className="ri-check-line text-tw-jade-green text-sm" />
                         </div>
                         <span className="font-sans text-sm text-tw-onyx-black/60">
-                          <span className="font-semibold text-tw-onyx-black/80">Shunfa</span> approved these changes 1 hour ago
+                          <span className="font-semibold text-tw-onyx-black/80">Shunfa</span> approved these suggestions 1 hour ago
                         </span>
                       </div>
                       <button className="font-sans text-xs font-semibold text-tw-onyx-black/50 border border-tw-onyx-black/12 px-3 py-1.5 rounded-md hover:bg-tw-mist-gray transition-colors">
